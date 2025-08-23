@@ -1,0 +1,23 @@
+En el hero falta agregar una flecha que vaya hacia abajo (que titile) y que se mueva cuando se haga scroll
+
+fijarme si tengo que poner el hero aparte en otro componente o esta bien asi.
+
+En la parte de la rutina la idea seria que te vaya pidiendo diferentes datos y abajo de todo que te de la rutina.
+
+datos: 
+
+- sexo
+- edad
+- peso
+- experiencia: principiante, intermedio, avanzado
+- objetivo: fuerza, hipertrofia, resistencia
+- dias a la semana
+- dias especificos que no podes entrenar
+- deportes que haces
+- lesiones
+- etc
+
+implementar logica con la api de openai para generar la rutina. (o similar)
+
+-pasar todo a inglés
+
