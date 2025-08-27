@@ -6,24 +6,24 @@ export default function Header() {
           <a href="#" className="flex items-center gap-2">
             <span className="font-semibold text-slate-900 text-4xl">Gym Routines</span>
           </a>
-          <nav className="hidden md:flex items-center gap-6 text-slate-700">
-            <a href="#mis-rutinas" className="hover:text-indigo-600">
-              Mis rutinas
+          <nav aria-label="Main" className="hidden md:flex items-center gap-6 text-slate-700">
+            <a href="#my-routines" className="hover:text-indigo-600">
+              My routines
             </a>
-            <a href="#explorar" className="hover:text-indigo-600">
-              Explorar
+            <a href="#explore" className="hover:text-indigo-600">
+              Explore
             </a>
-            <a href="#consejos" className="hover:text-indigo-600">
-              Consejos
+            <a href="#tips" className="hover:text-indigo-600">
+              Tips
             </a>
-            <a href="#contacto" className="hover:text-indigo-600">
-              Contacto
+            <a href="#contact" className="hover:text-indigo-600">
+              Contact
             </a>
             <a
-              href="#generador"
+              href="#generator"
               className="ml-2 px-3 py-1.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700"
             >
-              Crear rutina
+              Create routine
             </a>
           </nav>
         </div>

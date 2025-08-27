@@ -1,13 +1,13 @@
 import { useState } from 'react';
 
-export type Experience = 'principiante' | 'intermedio' | 'avanzado';
-export type Goal = 'fuerza' | 'hipertrofia' | 'resistencia';
+export type Experience = 'beginner' | 'intermediate' | 'advanced';
+export type Goal = 'strength' | 'hypertrophy' | 'endurance';
 
 export interface FormData {
-  edad: number;
-  peso: number;
-  experiencia: Experience;
-  objetivo: Goal;
+  age: number;
+  weight: number;
+  experience: Experience;
+  goal: Goal;
 }
 
 interface FormProps {
@@ -15,25 +15,25 @@ interface FormProps {
 }
 
 export default function Form({ onSubmit }: FormProps) {
-  const [edad, setEdad] = useState<string>('');
-  const [peso, setPeso] = useState<string>('');
-  const [experiencia, setExperiencia] = useState<Experience>('principiante');
-  const [objetivo, setObjetivo] = useState<Goal>('fuerza');
+  const [age, setAge] = useState<string>('');
+  const [weight, setWeight] = useState<string>('');
+  const [experience, setExperience] = useState<Experience>('beginner');
+  const [goal, setGoal] = useState<Goal>('strength');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const edadNum = Number(edad);
-    const pesoNum = Number(peso);
+    const ageNum = Number(age);
+    const weightNum = Number(weight);
 
-    if (!edad || !peso || Number.isNaN(edadNum) || Number.isNaN(pesoNum) || edadNum <= 0 || pesoNum <= 0) {
+    if (!age || !weight || Number.isNaN(ageNum) || Number.isNaN(weightNum) || ageNum <= 0 || weightNum <= 0) {
       return;
     }
 
     onSubmit({
-      edad: edadNum,
-      peso: pesoNum,
-      experiencia,
-      objetivo,
+      age: ageNum,
+      weight: weightNum,
+      experience,
+      goal,
     });
   };
 
@@ -44,58 +44,58 @@ export default function Form({ onSubmit }: FormProps) {
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="flex flex-col">
-          <label htmlFor="edad" className="text-sm font-medium text-slate-700 mb-1">Edad</label>
+          <label htmlFor="age" className="text-sm font-medium text-slate-700 mb-1">Age</label>
           <input
-            id="edad"
+            id="age"
             type="number"
             min={1}
-            value={edad}
-            onChange={(e) => setEdad(e.target.value)}
+            value={age}
+            onChange={(e) => setAge(e.target.value)}
             className="rounded-lg border-slate-300 focus:border-indigo-500 focus:ring-indigo-500 px-3 py-2"
-            placeholder="Ej: 28"
+            placeholder="e.g., 28"
             required
           />
         </div>
 
         <div className="flex flex-col">
-          <label htmlFor="peso" className="text-sm font-medium text-slate-700 mb-1">Peso (kg)</label>
+          <label htmlFor="weight" className="text-sm font-medium text-slate-700 mb-1">Weight (kg)</label>
           <input
-            id="peso"
+            id="weight"
             type="number"
             min={1}
-            value={peso}
-            onChange={(e) => setPeso(e.target.value)}
+            value={weight}
+            onChange={(e) => setWeight(e.target.value)}
             className="rounded-lg border-slate-300 focus:border-indigo-500 focus:ring-indigo-500 px-3 py-2"
-            placeholder="Ej: 70"
+            placeholder="e.g., 70"
             required
           />
         </div>
 
         <div className="flex flex-col">
-          <label htmlFor="experiencia" className="text-sm font-medium text-slate-700 mb-1">Experiencia</label>
+          <label htmlFor="experience" className="text-sm font-medium text-slate-700 mb-1">Experience</label>
           <select
-            id="experiencia"
-            value={experiencia}
-            onChange={(e) => setExperiencia(e.target.value as Experience)}
+            id="experience"
+            value={experience}
+            onChange={(e) => setExperience(e.target.value as Experience)}
             className="rounded-lg border-slate-300 focus:border-indigo-500 focus:ring-indigo-500 px-3 py-2"
           >
-            <option value="principiante">Principiante</option>
-            <option value="intermedio">Intermedio</option>
-            <option value="avanzado">Avanzado</option>
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
           </select>
         </div>
 
         <div className="flex flex-col">
-          <label htmlFor="objetivo" className="text-sm font-medium text-slate-700 mb-1">Objetivo</label>
+          <label htmlFor="goal" className="text-sm font-medium text-slate-700 mb-1">Goal</label>
           <select
-            id="objetivo"
-            value={objetivo}
-            onChange={(e) => setObjetivo(e.target.value as Goal)}
+            id="goal"
+            value={goal}
+            onChange={(e) => setGoal(e.target.value as Goal)}
             className="rounded-lg border-slate-300 focus:border-indigo-500 focus:ring-indigo-500 px-3 py-2"
           >
-            <option value="fuerza">Fuerza</option>
-            <option value="hipertrofia">Hipertrofia</option>
-            <option value="resistencia">Resistencia</option>
+            <option value="strength">Strength</option>
+            <option value="hypertrophy">Hypertrophy</option>
+            <option value="endurance">Endurance</option>
           </select>
         </div>
       </div>
@@ -105,7 +105,7 @@ export default function Form({ onSubmit }: FormProps) {
           type="submit"
           className="w-full md:w-auto px-5 py-2.5 rounded-lg bg-indigo-600 text-white font-medium hover:bg-indigo-700 transition"
         >
-          Generar rutina
+          Generate routine
         </button>
       </div>
     </form>

@@ -3,16 +3,17 @@ import Form, { type FormData } from "./components/Form";
 import RoutineCard, { type Routine } from "./components/RoutineCard";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import Hero from "./components/Hero";
 import "./App.css";
 import gymMan from "./assets/gym-man.jpg";
 
 function generateRoutine({
-  edad,
-  peso,
-  experiencia,
-  objetivo,
+  age,
+  weight,
+  experience,
+  goal,
 }: FormData): Routine {
-  const subtitle = `Perfil: ${edad} años, ${peso} kg · Objetivo: ${objetivo}`;
+  const subtitle = `Profile: ${age} years, ${weight} kg · Goal: ${goal}`;
 
   const makeDay = (
     day: string,
@@ -22,285 +23,285 @@ function generateRoutine({
     exercises,
   });
 
-  if (experiencia === "principiante") {
-    if (objetivo === "fuerza") {
+  if (experience === "beginner") {
+    if (goal === "strength") {
       return {
-        title: "Rutina Full-Body (3 días) · Fuerza · Principiante",
+        title: "Full-Body (3 days) · Strength · Beginner",
         description: subtitle,
         days: [
-          makeDay("Día 1", [
-            { name: "Sentadilla", sets: "3", reps: "5" },
-            { name: "Press banca", sets: "3", reps: "5" },
-            { name: "Remo con barra", sets: "3", reps: "5-6" },
-            { name: "Plancha", sets: "3", reps: "30-45s" },
+          makeDay("Day 1", [
+            { name: "Back squat", sets: "3", reps: "5" },
+            { name: "Bench press", sets: "3", reps: "5" },
+            { name: "Barbell row", sets: "3", reps: "5-6" },
+            { name: "Plank", sets: "3", reps: "30-45s" },
           ]),
-          makeDay("Día 2", [
-            { name: "Peso muerto", sets: "3", reps: "5" },
-            { name: "Press militar", sets: "3", reps: "5" },
-            { name: "Dominadas / Jalón", sets: "3", reps: "6-8" },
+          makeDay("Day 2", [
+            { name: "Deadlift", sets: "3", reps: "5" },
+            { name: "Overhead press", sets: "3", reps: "5" },
+            { name: "Pull-ups / Lat pulldown", sets: "3", reps: "6-8" },
             { name: "Hollow hold", sets: "3", reps: "20-30s" },
           ]),
-          makeDay("Día 3", [
-            { name: "Sentadilla frontal", sets: "3", reps: "5" },
-            { name: "Press banca inclinado", sets: "3", reps: "5-6" },
-            { name: "Remo con mancuernas", sets: "3", reps: "8" },
+          makeDay("Day 3", [
+            { name: "Front squat", sets: "3", reps: "5" },
+            { name: "Incline bench press", sets: "3", reps: "5-6" },
+            { name: "Dumbbell row", sets: "3", reps: "8" },
             { name: "Farmer walk", sets: "3", reps: "20-30m" },
           ]),
         ],
       };
     }
-    if (objetivo === "hipertrofia") {
+    if (goal === "hypertrophy") {
       return {
-        title: "Rutina Full-Body (3 días) · Hipertrofia · Principiante",
+        title: "Full-Body (3 days) · Hypertrophy · Beginner",
         description: subtitle,
         days: [
-          makeDay("Día 1", [
-            { name: "Sentadilla", sets: "3", reps: "8-12" },
-            { name: "Press banca", sets: "3", reps: "8-12" },
-            { name: "Remo con barra", sets: "3", reps: "10-12" },
-            { name: "Curl bíceps", sets: "2", reps: "12-15" },
+          makeDay("Day 1", [
+            { name: "Back squat", sets: "3", reps: "8-12" },
+            { name: "Bench press", sets: "3", reps: "8-12" },
+            { name: "Barbell row", sets: "3", reps: "10-12" },
+            { name: "Biceps curl", sets: "2", reps: "12-15" },
           ]),
-          makeDay("Día 2", [
-            { name: "Peso muerto rumano", sets: "3", reps: "8-12" },
-            { name: "Press militar", sets: "3", reps: "8-12" },
-            { name: "Jalón al pecho", sets: "3", reps: "10-12" },
-            { name: "Extensión tríceps", sets: "2", reps: "12-15" },
+          makeDay("Day 2", [
+            { name: "Romanian deadlift", sets: "3", reps: "8-12" },
+            { name: "Overhead press", sets: "3", reps: "8-12" },
+            { name: "Lat pulldown", sets: "3", reps: "10-12" },
+            { name: "Triceps extension", sets: "2", reps: "12-15" },
           ]),
-          makeDay("Día 3", [
-            { name: "Prensa", sets: "3", reps: "10-12" },
-            { name: "Press banca mancuernas", sets: "3", reps: "10-12" },
-            { name: "Remo en máquina", sets: "3", reps: "10-12" },
-            { name: "Elevaciones laterales", sets: "2", reps: "12-15" },
+          makeDay("Day 3", [
+            { name: "Leg press", sets: "3", reps: "10-12" },
+            { name: "Dumbbell bench press", sets: "3", reps: "10-12" },
+            { name: "Seated row", sets: "3", reps: "10-12" },
+            { name: "Lateral raises", sets: "2", reps: "12-15" },
           ]),
         ],
       };
     }
-    // resistencia
+    // endurance
     return {
-      title: "Circuito Full-Body (3 días) · Resistencia · Principiante",
+      title: "Full-Body Circuit (3 days) · Endurance · Beginner",
       description: subtitle,
       days: [
-        makeDay("Día 1", [
-          { name: "Sentadilla goblet", sets: "3", reps: "15-20" },
-          { name: "Flexiones", sets: "3", reps: "12-15" },
-          { name: "Remo con banda", sets: "3", reps: "15-20" },
-          { name: "Bicicleta estática", sets: "10-15 min", reps: "R2-R3" },
+        makeDay("Day 1", [
+          { name: "Goblet squat", sets: "3", reps: "15-20" },
+          { name: "Push-ups", sets: "3", reps: "12-15" },
+          { name: "Band row", sets: "3", reps: "15-20" },
+          { name: "Bike", sets: "10-15 min", reps: "Z2-Z3" },
         ]),
-        makeDay("Día 2", [
-          { name: "Zancadas alternas", sets: "3", reps: "12-15 c/p" },
-          { name: "Press militar mancuernas", sets: "3", reps: "12-15" },
-          { name: "Jalón al pecho", sets: "3", reps: "12-15" },
-          { name: "Elíptica", sets: "10-15 min", reps: "R2-R3" },
+        makeDay("Day 2", [
+          { name: "Alternating lunges", sets: "3", reps: "12-15 ea" },
+          { name: "Dumbbell overhead press", sets: "3", reps: "12-15" },
+          { name: "Lat pulldown", sets: "3", reps: "12-15" },
+          { name: "Elliptical", sets: "10-15 min", reps: "Z2-Z3" },
         ]),
-        makeDay("Día 3", [
-          { name: "Peso muerto con mancuernas", sets: "3", reps: "12-15" },
-          { name: "Fondos en banco", sets: "3", reps: "12-15" },
+        makeDay("Day 3", [
+          { name: "Dumbbell deadlift", sets: "3", reps: "12-15" },
+          { name: "Bench dips", sets: "3", reps: "12-15" },
           { name: "Face pulls", sets: "3", reps: "15-20" },
-          { name: "Caminata rápida", sets: "15-20 min", reps: "R2-R3" },
+          { name: "Fast walk", sets: "15-20 min", reps: "Z2-Z3" },
         ]),
       ],
     };
   }
 
-  if (experiencia === "intermedio") {
-    if (objetivo === "fuerza") {
+  if (experience === "intermediate") {
+    if (goal === "strength") {
       return {
-        title: "Rutina Upper/Lower (4 días) · Fuerza · Intermedio",
+        title: "Upper/Lower (4 days) · Strength · Intermediate",
         description: subtitle,
         days: [
-          makeDay("Día 1 · Upper", [
-            { name: "Press banca", sets: "5", reps: "3-5" },
-            { name: "Remo con barra", sets: "4", reps: "5-6" },
-            { name: "Press militar", sets: "4", reps: "4-6" },
-            { name: "Dominadas lastradas", sets: "3", reps: "4-6" },
+          makeDay("Day 1 · Upper", [
+            { name: "Bench press", sets: "5", reps: "3-5" },
+            { name: "Barbell row", sets: "4", reps: "5-6" },
+            { name: "Overhead press", sets: "4", reps: "4-6" },
+            { name: "Weighted pull-ups", sets: "3", reps: "4-6" },
           ]),
-          makeDay("Día 2 · Lower", [
-            { name: "Sentadilla", sets: "5", reps: "3-5" },
-            { name: "Peso muerto", sets: "3", reps: "3-5" },
+          makeDay("Day 2 · Lower", [
+            { name: "Back squat", sets: "5", reps: "3-5" },
+            { name: "Deadlift", sets: "3", reps: "3-5" },
             { name: "Hip thrust", sets: "3", reps: "6-8" },
-            { name: "Gemelos", sets: "3", reps: "10-12" },
+            { name: "Calves", sets: "3", reps: "10-12" },
           ]),
-          makeDay("Día 3 · Upper", [
-            { name: "Press banca inclinado", sets: "4", reps: "4-6" },
-            { name: "Remo con mancuernas", sets: "4", reps: "6-8" },
-            { name: "Fondos", sets: "3", reps: "6-8" },
+          makeDay("Day 3 · Upper", [
+            { name: "Incline bench press", sets: "4", reps: "4-6" },
+            { name: "Dumbbell row", sets: "4", reps: "6-8" },
+            { name: "Dips", sets: "3", reps: "6-8" },
             { name: "Face pulls", sets: "3", reps: "12-15" },
           ]),
-          makeDay("Día 4 · Lower", [
-            { name: "Sentadilla frontal", sets: "4", reps: "4-6" },
-            { name: "Peso muerto rumano", sets: "3", reps: "6-8" },
-            { name: "Prensa", sets: "3", reps: "8-10" },
-            { name: "Core (rueda)", sets: "3", reps: "8-10" },
+          makeDay("Day 4 · Lower", [
+            { name: "Front squat", sets: "4", reps: "4-6" },
+            { name: "Romanian deadlift", sets: "3", reps: "6-8" },
+            { name: "Leg press", sets: "3", reps: "8-10" },
+            { name: "Core (ab wheel)", sets: "3", reps: "8-10" },
           ]),
         ],
       };
     }
-    if (objetivo === "hipertrofia") {
+    if (goal === "hypertrophy") {
       return {
-        title: "Rutina Push/Pull/Legs (4 días) · Hipertrofia · Intermedio",
+        title: "Push/Pull/Legs (4 days) · Hypertrophy · Intermediate",
         description: subtitle,
         days: [
-          makeDay("Día 1 · Push", [
-            { name: "Press banca", sets: "4", reps: "8-12" },
-            { name: "Press inclinado", sets: "3", reps: "8-12" },
-            { name: "Press militar", sets: "3", reps: "8-12" },
-            { name: "Elevaciones laterales", sets: "3", reps: "12-15" },
+          makeDay("Day 1 · Push", [
+            { name: "Bench press", sets: "4", reps: "8-12" },
+            { name: "Incline press", sets: "3", reps: "8-12" },
+            { name: "Overhead press", sets: "3", reps: "8-12" },
+            { name: "Lateral raises", sets: "3", reps: "12-15" },
           ]),
-          makeDay("Día 2 · Pull", [
-            { name: "Jalón al pecho", sets: "4", reps: "8-12" },
-            { name: "Remo con barra", sets: "3", reps: "8-12" },
+          makeDay("Day 2 · Pull", [
+            { name: "Lat pulldown", sets: "4", reps: "8-12" },
+            { name: "Barbell row", sets: "3", reps: "8-12" },
             { name: "Face pulls", sets: "3", reps: "12-15" },
-            { name: "Curl bíceps", sets: "3", reps: "10-12" },
+            { name: "Biceps curl", sets: "3", reps: "10-12" },
           ]),
-          makeDay("Día 3 · Legs", [
-            { name: "Sentadilla", sets: "4", reps: "8-12" },
-            { name: "Peso muerto rumano", sets: "3", reps: "8-12" },
-            { name: "Prensa", sets: "3", reps: "10-12" },
-            { name: "Gemelos", sets: "3", reps: "12-15" },
+          makeDay("Day 3 · Legs", [
+            { name: "Back squat", sets: "4", reps: "8-12" },
+            { name: "Romanian deadlift", sets: "3", reps: "8-12" },
+            { name: "Leg press", sets: "3", reps: "10-12" },
+            { name: "Calves", sets: "3", reps: "12-15" },
           ]),
-          makeDay("Día 4 · Full", [
-            { name: "Press banca mancuernas", sets: "3", reps: "10-12" },
-            { name: "Remo en máquina", sets: "3", reps: "10-12" },
-            { name: "Zancadas", sets: "3", reps: "10-12 c/p" },
-            { name: "Core (plancha)", sets: "3", reps: "45-60s" },
+          makeDay("Day 4 · Full", [
+            { name: "Dumbbell bench press", sets: "3", reps: "10-12" },
+            { name: "Machine row", sets: "3", reps: "10-12" },
+            { name: "Lunges", sets: "3", reps: "10-12 ea" },
+            { name: "Core (plank)", sets: "3", reps: "45-60s" },
           ]),
         ],
       };
     }
-    // resistencia
+    // endurance
     return {
-      title: "Rutina Full + Cardio (4 días) · Resistencia · Intermedio",
+      title: "Full + Cardio (4 days) · Endurance · Intermediate",
       description: subtitle,
       days: [
-        makeDay("Día 1", [
-          { name: "Sentadilla goblet", sets: "4", reps: "12-15" },
-          { name: "Flexiones", sets: "4", reps: "12-15" },
-          { name: "Remo con banda", sets: "4", reps: "15-20" },
-          { name: "Cardio (carrera suave)", sets: "20-25 min", reps: "R3" },
+        makeDay("Day 1", [
+          { name: "Goblet squat", sets: "4", reps: "12-15" },
+          { name: "Push-ups", sets: "4", reps: "12-15" },
+          { name: "Band row", sets: "4", reps: "15-20" },
+          { name: "Cardio (easy run)", sets: "20-25 min", reps: "Z3" },
         ]),
-        makeDay("Día 2", [
-          { name: "Zancadas", sets: "3", reps: "12-15 c/p" },
-          { name: "Press militar", sets: "3", reps: "12-15" },
-          { name: "Jalón al pecho", sets: "3", reps: "12-15" },
-          { name: "Cardio (bicicleta)", sets: "20-25 min", reps: "R3" },
+        makeDay("Day 2", [
+          { name: "Lunges", sets: "3", reps: "12-15 ea" },
+          { name: "Overhead press", sets: "3", reps: "12-15" },
+          { name: "Lat pulldown", sets: "3", reps: "12-15" },
+          { name: "Cardio (bike)", sets: "20-25 min", reps: "Z3" },
         ]),
-        makeDay("Día 3", [
-          { name: "Peso muerto con mancuernas", sets: "3", reps: "12-15" },
-          { name: "Fondos en paralelas", sets: "3", reps: "10-12" },
+        makeDay("Day 3", [
+          { name: "Dumbbell deadlift", sets: "3", reps: "12-15" },
+          { name: "Parallel bar dips", sets: "3", reps: "10-12" },
           { name: "Face pulls", sets: "3", reps: "15-20" },
-          { name: "Cardio (remo)", sets: "15-20 min", reps: "R3" },
+          { name: "Cardio (rower)", sets: "15-20 min", reps: "Z3" },
         ]),
-        makeDay("Día 4", [
-          { name: "Full-body circuito", sets: "3", reps: "12-15" },
-          { name: "Core (variante)", sets: "3", reps: "45-60s" },
-          { name: "Caminata inclinada", sets: "20-30 min", reps: "R2-R3" },
-          { name: "Movilidad", sets: "5-10 min", reps: "—" },
+        makeDay("Day 4", [
+          { name: "Full-body circuit", sets: "3", reps: "12-15" },
+          { name: "Core (variant)", sets: "3", reps: "45-60s" },
+          { name: "Incline walk", sets: "20-30 min", reps: "Z2-Z3" },
+          { name: "Mobility", sets: "5-10 min", reps: "—" },
         ]),
       ],
     };
   }
 
-  // Avanzado
-  if (objetivo === "fuerza") {
+  // Advanced
+  if (goal === "strength") {
     return {
-      title: "Rutina 5 días · Fuerza · Avanzado",
+      title: "5 days · Strength · Advanced",
       description: subtitle,
       days: [
-        makeDay("Día 1 · Sentadilla", [
-          { name: "Sentadilla", sets: "6", reps: "2-4" },
-          { name: "Prensa", sets: "4", reps: "5-6" },
-          { name: "Core pesado", sets: "3", reps: "6-8" },
+        makeDay("Day 1 · Squat", [
+          { name: "Back squat", sets: "6", reps: "2-4" },
+          { name: "Leg press", sets: "4", reps: "5-6" },
+          { name: "Heavy core", sets: "3", reps: "6-8" },
         ]),
-        makeDay("Día 2 · Press banca", [
-          { name: "Press banca", sets: "6", reps: "2-4" },
-          { name: "Press inclinado", sets: "4", reps: "5-6" },
-          { name: "Fondos lastrados", sets: "3", reps: "4-6" },
+        makeDay("Day 2 · Bench press", [
+          { name: "Bench press", sets: "6", reps: "2-4" },
+          { name: "Incline press", sets: "4", reps: "5-6" },
+          { name: "Weighted dips", sets: "3", reps: "4-6" },
         ]),
-        makeDay("Día 3 · Peso muerto", [
-          { name: "Peso muerto", sets: "5", reps: "2-4" },
-          { name: "Peso muerto rumano", sets: "3", reps: "5-6" },
+        makeDay("Day 3 · Deadlift", [
+          { name: "Deadlift", sets: "5", reps: "2-4" },
+          { name: "Romanian deadlift", sets: "3", reps: "5-6" },
           { name: "Hip thrust", sets: "3", reps: "6-8" },
         ]),
-        makeDay("Día 4 · Pull", [
-          { name: "Dominadas lastradas", sets: "5", reps: "3-5" },
-          { name: "Remo con barra", sets: "4", reps: "4-6" },
+        makeDay("Day 4 · Pull", [
+          { name: "Weighted pull-ups", sets: "5", reps: "3-5" },
+          { name: "Barbell row", sets: "4", reps: "4-6" },
           { name: "Face pulls", sets: "3", reps: "10-12" },
         ]),
-        makeDay("Día 5 · Push", [
-          { name: "Press militar", sets: "5", reps: "3-5" },
-          { name: "Press mancuernas", sets: "4", reps: "6-8" },
-          { name: "Elevaciones laterales", sets: "3", reps: "12-15" },
+        makeDay("Day 5 · Push", [
+          { name: "Overhead press", sets: "5", reps: "3-5" },
+          { name: "Dumbbell press", sets: "4", reps: "6-8" },
+          { name: "Lateral raises", sets: "3", reps: "12-15" },
         ]),
       ],
     };
   }
-  if (objetivo === "hipertrofia") {
+  if (goal === "hypertrophy") {
     return {
-      title: "Rutina 5 días · Hipertrofia · Avanzado",
+      title: "5 days · Hypertrophy · Advanced",
       description: subtitle,
       days: [
-        makeDay("Día 1 · Pecho/Tríceps", [
-          { name: "Press banca", sets: "4", reps: "8-12" },
-          { name: "Press inclinado", sets: "3", reps: "8-12" },
-          { name: "Aperturas", sets: "3", reps: "12-15" },
-          { name: "Extensión tríceps", sets: "3", reps: "12-15" },
+        makeDay("Day 1 · Chest/Triceps", [
+          { name: "Bench press", sets: "4", reps: "8-12" },
+          { name: "Incline press", sets: "3", reps: "8-12" },
+          { name: "Flyes", sets: "3", reps: "12-15" },
+          { name: "Triceps extension", sets: "3", reps: "12-15" },
         ]),
-        makeDay("Día 2 · Espalda/Bíceps", [
-          { name: "Dominadas", sets: "4", reps: "8-10" },
-          { name: "Remo con barra", sets: "3", reps: "8-12" },
+        makeDay("Day 2 · Back/Biceps", [
+          { name: "Pull-ups", sets: "4", reps: "8-10" },
+          { name: "Barbell row", sets: "3", reps: "8-12" },
           { name: "Pullover", sets: "3", reps: "12-15" },
-          { name: "Curl bíceps", sets: "3", reps: "10-12" },
+          { name: "Biceps curl", sets: "3", reps: "10-12" },
         ]),
-        makeDay("Día 3 · Piernas", [
-          { name: "Sentadilla", sets: "4", reps: "8-12" },
-          { name: "Peso muerto rumano", sets: "3", reps: "8-12" },
-          { name: "Prensa", sets: "3", reps: "10-12" },
-          { name: "Gemelos", sets: "3", reps: "12-15" },
+        makeDay("Day 3 · Legs", [
+          { name: "Back squat", sets: "4", reps: "8-12" },
+          { name: "Romanian deadlift", sets: "3", reps: "8-12" },
+          { name: "Leg press", sets: "3", reps: "10-12" },
+          { name: "Calves", sets: "3", reps: "12-15" },
         ]),
-        makeDay("Día 4 · Hombro/Tren superior", [
-          { name: "Press militar", sets: "4", reps: "8-12" },
-          { name: "Elevaciones laterales", sets: "4", reps: "12-15" },
-          { name: "Remo al mentón", sets: "3", reps: "10-12" },
+        makeDay("Day 4 · Shoulders/Upper", [
+          { name: "Overhead press", sets: "4", reps: "8-12" },
+          { name: "Lateral raises", sets: "4", reps: "12-15" },
+          { name: "Upright row", sets: "3", reps: "10-12" },
           { name: "Face pulls", sets: "3", reps: "12-15" },
         ]),
-        makeDay("Día 5 · Full/Accesorios", [
-          { name: "Press banca mancuernas", sets: "3", reps: "10-12" },
-          { name: "Remo en máquina", sets: "3", reps: "10-12" },
-          { name: "Zancadas", sets: "3", reps: "10-12 c/p" },
+        makeDay("Day 5 · Full/Accessories", [
+          { name: "Dumbbell bench press", sets: "3", reps: "10-12" },
+          { name: "Machine row", sets: "3", reps: "10-12" },
+          { name: "Lunges", sets: "3", reps: "10-12 ea" },
           { name: "Core", sets: "3", reps: "45-60s" },
         ]),
       ],
     };
   }
-  // resistencia
+  // endurance
   return {
-    title: "Rutina 5 días · Resistencia · Avanzado",
+    title: "5 days · Endurance · Advanced",
     description: subtitle,
     days: [
-      makeDay("Día 1", [
-        { name: "Circuito full", sets: "4", reps: "12-15" },
-        { name: "Core variado", sets: "4", reps: "45-60s" },
-        { name: "Cardio (intervalos)", sets: "20-25 min", reps: "R3-R4" },
+      makeDay("Day 1", [
+        { name: "Full circuit", sets: "4", reps: "12-15" },
+        { name: "Core mix", sets: "4", reps: "45-60s" },
+        { name: "Cardio (intervals)", sets: "20-25 min", reps: "Z3-Z4" },
       ]),
-      makeDay("Día 2", [
-        { name: "Piernas resistencia", sets: "4", reps: "12-15" },
-        { name: "Gemelos", sets: "3", reps: "15-20" },
-        { name: "Cardio (zona 2-3)", sets: "25-30 min", reps: "R2-R3" },
+      makeDay("Day 2", [
+        { name: "Legs endurance", sets: "4", reps: "12-15" },
+        { name: "Calves", sets: "3", reps: "15-20" },
+        { name: "Cardio (Z2-3)", sets: "25-30 min", reps: "Z2-Z3" },
       ]),
-      makeDay("Día 3", [
-        { name: "Tren superior resistencia", sets: "4", reps: "12-15" },
+      makeDay("Day 3", [
+        { name: "Upper endurance", sets: "4", reps: "12-15" },
         { name: "Face pulls", sets: "3", reps: "15-20" },
-        { name: "Remo ergómetro", sets: "15-20 min", reps: "R3" },
+        { name: "Row ergometer", sets: "15-20 min", reps: "Z3" },
       ]),
-      makeDay("Día 4", [
-        { name: "Full-body circuito", sets: "4", reps: "12-15" },
+      makeDay("Day 4", [
+        { name: "Full-body circuit", sets: "4", reps: "12-15" },
         { name: "Core", sets: "3", reps: "45-60s" },
-        { name: "Caminata inclinada", sets: "25-30 min", reps: "R2-R3" },
+        { name: "Incline walk", sets: "25-30 min", reps: "Z2-Z3" },
       ]),
-      makeDay("Día 5", [
-        { name: "Movilidad + técnica", sets: "—", reps: "—" },
-        { name: "Cardio (mixto)", sets: "20-30 min", reps: "R2-R3" },
-        { name: "Estiramientos", sets: "5-10 min", reps: "—" },
+      makeDay("Day 5", [
+        { name: "Mobility + technique", sets: "—", reps: "—" },
+        { name: "Cardio (mixed)", sets: "20-30 min", reps: "Z2-Z3" },
+        { name: "Stretching", sets: "5-10 min", reps: "—" },
       ]),
     ],
   };
@@ -325,65 +326,36 @@ function App() {
   return (
     <>
       <Header />
-      <section className="min-h-screen flex items-center px-4 pt-24 md:pt-28 pb-16 overflow-hidden relative">
-        <img
-          src={gymMan}
-          alt="Entrenamiento en gimnasio"
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-70"
-        />
-        <div className="relative z-10 max-w-6xl ml-25 flex justify-center">
-          <div className="backdrop-blur-sm rounded-2xl p-6 md:p-8 shadow-2xl">
-            <h1 className="mt-2 text-3xl md:text-6xl font-extrabold leading-tight text-slate-900 max-w-2xl">
-              Don't stop until you make it
-            </h1>
-            <p className="mt-6 text-slate-800">
-              Design a simple routine to start today. Take the first step and
-              improve each week.
+      <Hero imageSrc={gymMan} onCtaClick={scrollToGenerator} />
+
+      <section  ref={generatorRef}  className="relative overflow-hidden">
+        <div className="absolute inset-0">
+          <img
+            src={gymMan}
+            alt=""
+            className="w-full h-full object-cover object-center opacity-30 blur-sm"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/70 to-white" />
+        </div>
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-24 md:h-40 bg-gradient-to-b from-white to-transparent z-10" />
+        <div className="relative z-20 max-w-3xl mx-auto px-4 py-12 space-y-6">
+          <header className="text-center">
+            <h2 className="text-2xl md:text-3xl font-bold text-slate-900">
+              Routine Generator
+            </h2>
+            <p className="text-slate-600 mt-1">
+              Complete the form and generate a base routine.
             </p>
-            <div className="mt-6">
-              <button
-                onClick={scrollToGenerator}
-                className="px-6 py-3 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 shadow"
-              >
-                Create your routine
-              </button>
+          </header>
+
+          <Form onSubmit={handleGenerate} />
+
+          {routine && (
+            <div className="pt-2">
+              <RoutineCard routine={routine} />
             </div>
-          </div>
+          )}
         </div>
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20">
-          <button
-            onClick={scrollToGenerator}
-            aria-label="Desplazarse hacia abajo"
-            className="p-3 rounded-full bg-white/70 backdrop-blur shadow-lg hover:bg-white transition animate-pulse"
-          >
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-slate-900">
-              <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="animate-bounce" />
-            </svg>
-          </button>
-        </div>
-      </section>
-
-      <section
-        ref={generatorRef}
-        id="generador"
-        className="max-w-3xl mx-auto px-4 pb-12 space-y-6"
-      >
-        <header className="text-center">
-          <h2 className="text-2xl md:text-3xl font-bold text-slate-900">
-            Routine Generator
-          </h2>
-          <p className="text-slate-600 mt-1">
-            Complete the form and generate a base routine.
-          </p>
-        </header>
-
-        <Form onSubmit={handleGenerate} />
-
-        {routine && (
-          <div className="pt-2">
-            <RoutineCard routine={routine} />
-          </div>
-        )}
       </section>
       <Footer />
     </>

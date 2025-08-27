@@ -4,12 +4,12 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto px-4 py-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="text-slate-700 text-sm">
-            © {new Date().getFullYear()} Gym Routines. Todos los derechos reservados.
+            © {new Date().getFullYear()} Gym Routines. All rights reserved.
           </div>
           <nav className="flex items-center gap-4 text-slate-700 text-sm">
-            <a href="#privacidad" className="hover:text-indigo-600">Privacidad</a>
-            <a href="#terminos" className="hover:text-indigo-600">Términos</a>
-            <a href="#contacto" className="hover:text-indigo-600">Contacto</a>
+            <a href="#privacy" className="hover:text-indigo-600">Privacy</a>
+            <a href="#terms" className="hover:text-indigo-600">Terms</a>
+            <a href="#contact" className="hover:text-indigo-600">Contact</a>
           </nav>
         </div>
       </div>
