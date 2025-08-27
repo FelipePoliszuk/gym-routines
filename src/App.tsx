@@ -2,6 +2,7 @@ import { useState, useRef } from "react";
 import Form, { type FormData } from "./components/Form";
 import RoutineCard, { type Routine } from "./components/RoutineCard";
 import Header from "./components/Header";
+import Footer from "./components/Footer";
 import "./App.css";
 import gymMan from "./assets/gym-man.jpg";
 
@@ -349,6 +350,17 @@ function App() {
             </div>
           </div>
         </div>
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20">
+          <button
+            onClick={scrollToGenerator}
+            aria-label="Desplazarse hacia abajo"
+            className="p-3 rounded-full bg-white/70 backdrop-blur shadow-lg hover:bg-white transition animate-pulse"
+          >
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-slate-900">
+              <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="animate-bounce" />
+            </svg>
+          </button>
+        </div>
       </section>
 
       <section
@@ -373,6 +385,7 @@ function App() {
           </div>
         )}
       </section>
+      <Footer />
     </>
   );
 }
