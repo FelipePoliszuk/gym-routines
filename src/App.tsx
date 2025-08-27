@@ -1,6 +1,7 @@
 import { useState, useRef } from "react";
 import Form, { type FormData } from "./components/Form";
 import RoutineCard, { type Routine } from "./components/RoutineCard";
+import Header from "./components/Header";
 import "./App.css";
 import gymMan from "./assets/gym-man.jpg";
 
@@ -322,7 +323,8 @@ function App() {
 
   return (
     <>
-      <section className="min-h-screen flex items-center px-4 pt-10 pb-16 overflow-hidden relative shadow-2xl">
+      <Header />
+      <section className="min-h-screen flex items-center px-4 pt-24 md:pt-28 pb-16 overflow-hidden relative">
         <img
           src={gymMan}
           alt="Entrenamiento en gimnasio"
