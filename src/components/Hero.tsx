@@ -16,7 +16,7 @@ export default function Hero({ imageSrc, onCtaClick }: HeroProps) {
         alt="Gym background"
         className="absolute inset-0 w-full h-full object-cover object-center opacity-70"
       />
-      <div className="relative z-10 max-w-6xl ml-[25px] flex justify-center">
+      <div className="relative z-10 max-w-6xl md:ml-[25px] flex justify-center">
         <div className="backdrop-blur-sm rounded-2xl p-6 md:p-8 shadow-2xl">
           <h1 className="mt-2 text-3xl md:text-6xl font-extrabold leading-tight text-slate-900 max-w-2xl">
             Don't stop until you make it

@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useState } from "react";
 
-export type Experience = 'beginner' | 'intermediate' | 'advanced';
-export type Goal = 'strength' | 'hypertrophy' | 'endurance';
+export type Experience = "beginner" | "intermediate" | "advanced";
+export type Goal = "strength" | "hypertrophy" | "endurance";
 
 export interface FormData {
   age: number;
@@ -15,17 +15,24 @@ interface FormProps {
 }
 
 export default function Form({ onSubmit }: FormProps) {
-  const [age, setAge] = useState<string>('');
-  const [weight, setWeight] = useState<string>('');
-  const [experience, setExperience] = useState<Experience>('beginner');
-  const [goal, setGoal] = useState<Goal>('strength');
+  const [age, setAge] = useState<string>("");
+  const [weight, setWeight] = useState<string>("");
+  const [experience, setExperience] = useState<Experience>("beginner");
+  const [goal, setGoal] = useState<Goal>("strength");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const ageNum = Number(age);
     const weightNum = Number(weight);
 
-    if (!age || !weight || Number.isNaN(ageNum) || Number.isNaN(weightNum) || ageNum <= 0 || weightNum <= 0) {
+    if (
+      !age ||
+      !weight ||
+      Number.isNaN(ageNum) ||
+      Number.isNaN(weightNum) ||
+      ageNum <= 0 ||
+      weightNum <= 0
+    ) {
       return;
     }
 
@@ -44,7 +51,12 @@ export default function Form({ onSubmit }: FormProps) {
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="flex flex-col">
-          <label htmlFor="age" className="text-sm font-medium text-slate-700 mb-1">Age</label>
+          <label
+            htmlFor="age"
+            className="text-sm font-medium text-slate-700 mb-1"
+          >
+            Age
+          </label>
           <input
             id="age"
             type="number"
@@ -58,7 +70,12 @@ export default function Form({ onSubmit }: FormProps) {
         </div>
 
         <div className="flex flex-col">
-          <label htmlFor="weight" className="text-sm font-medium text-slate-700 mb-1">Weight (kg)</label>
+          <label
+            htmlFor="weight"
+            className="text-sm font-medium text-slate-700 mb-1"
+          >
+            Weight (kg)
+          </label>
           <input
             id="weight"
             type="number"
@@ -72,7 +89,12 @@ export default function Form({ onSubmit }: FormProps) {
         </div>
 
         <div className="flex flex-col">
-          <label htmlFor="experience" className="text-sm font-medium text-slate-700 mb-1">Experience</label>
+          <label
+            htmlFor="experience"
+            className="text-sm font-medium text-slate-700 mb-1"
+          >
+            Experience
+          </label>
           <select
             id="experience"
             value={experience}
@@ -86,7 +108,12 @@ export default function Form({ onSubmit }: FormProps) {
         </div>
 
         <div className="flex flex-col">
-          <label htmlFor="goal" className="text-sm font-medium text-slate-700 mb-1">Goal</label>
+          <label
+            htmlFor="goal"
+            className="text-sm font-medium text-slate-700 mb-1"
+          >
+            Goal
+          </label>
           <select
             id="goal"
             value={goal}
@@ -111,5 +138,3 @@ export default function Form({ onSubmit }: FormProps) {
     </form>
   );
 }
-
-
