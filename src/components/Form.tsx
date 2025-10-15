@@ -2,12 +2,16 @@ import { useState } from "react";
 
 export type Experience = "beginner" | "intermediate" | "advanced";
 export type Goal = "strength" | "hypertrophy" | "endurance";
+export type Genre = "male" | "female" | "other";
 
 export interface FormData {
   age: number;
   weight: number;
   experience: Experience;
   goal: Goal;
+  genre: Genre;
+  daysPerWeek: number;
+  observations: string;
 }
 
 interface FormProps {
@@ -19,19 +23,27 @@ export default function Form({ onSubmit }: FormProps) {
   const [weight, setWeight] = useState<string>("");
   const [experience, setExperience] = useState<Experience>("beginner");
   const [goal, setGoal] = useState<Goal>("strength");
+  const [genre, setGenre] = useState<Genre>("male");
+  const [daysPerWeek, setDaysPerWeek] = useState<string>("3");
+  const [observations, setObservations] = useState<string>("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const ageNum = Number(age);
     const weightNum = Number(weight);
+    const daysNum = Number(daysPerWeek);
 
     if (
       !age ||
       !weight ||
+      !daysPerWeek ||
       Number.isNaN(ageNum) ||
       Number.isNaN(weightNum) ||
+      Number.isNaN(daysNum) ||
       ageNum <= 0 ||
-      weightNum <= 0
+      weightNum <= 0 ||
+      daysNum <= 0 ||
+      daysNum > 7
     ) {
       return;
     }
@@ -41,6 +53,9 @@ export default function Form({ onSubmit }: FormProps) {
       weight: weightNum,
       experience,
       goal,
+      genre,
+      daysPerWeek: daysNum,
+      observations,
     });
   };
 
@@ -55,7 +70,7 @@ export default function Form({ onSubmit }: FormProps) {
             htmlFor="age"
             className="text-sm font-medium text-slate-700 mb-1"
           >
-            Age
+            Edad
           </label>
           <input
             id="age"
@@ -64,7 +79,7 @@ export default function Form({ onSubmit }: FormProps) {
             value={age}
             onChange={(e) => setAge(e.target.value)}
             className="rounded-lg border-slate-300 focus:border-indigo-500 focus:ring-indigo-500 px-3 py-2"
-            placeholder="e.g., 28"
+            placeholder="ej., 28"
             required
           />
         </div>
@@ -74,7 +89,7 @@ export default function Form({ onSubmit }: FormProps) {
             htmlFor="weight"
             className="text-sm font-medium text-slate-700 mb-1"
           >
-            Weight (kg)
+            Peso (kg)
           </label>
           <input
             id="weight"
@@ -83,9 +98,28 @@ export default function Form({ onSubmit }: FormProps) {
             value={weight}
             onChange={(e) => setWeight(e.target.value)}
             className="rounded-lg border-slate-300 focus:border-indigo-500 focus:ring-indigo-500 px-3 py-2"
-            placeholder="e.g., 70"
+            placeholder="ej., 70"
             required
           />
+        </div>
+
+        <div className="flex flex-col">
+          <label
+            htmlFor="genre"
+            className="text-sm font-medium text-slate-700 mb-1"
+          >
+            Género
+          </label>
+          <select
+            id="genre"
+            value={genre}
+            onChange={(e) => setGenre(e.target.value as Genre)}
+            className="rounded-lg border-slate-300 focus:border-indigo-500 focus:ring-indigo-500 px-3 py-2"
+          >
+            <option value="male">Masculino</option>
+            <option value="female">Femenino</option>
+            <option value="other">Otro</option>
+          </select>
         </div>
 
         <div className="flex flex-col">
@@ -93,7 +127,7 @@ export default function Form({ onSubmit }: FormProps) {
             htmlFor="experience"
             className="text-sm font-medium text-slate-700 mb-1"
           >
-            Experience
+            Experiencia
           </label>
           <select
             id="experience"
@@ -101,9 +135,9 @@ export default function Form({ onSubmit }: FormProps) {
             onChange={(e) => setExperience(e.target.value as Experience)}
             className="rounded-lg border-slate-300 focus:border-indigo-500 focus:ring-indigo-500 px-3 py-2"
           >
-            <option value="beginner">Beginner</option>
-            <option value="intermediate">Intermediate</option>
-            <option value="advanced">Advanced</option>
+            <option value="beginner">Principiante</option>
+            <option value="intermediate">Intermedio</option>
+            <option value="advanced">Avanzado</option>
           </select>
         </div>
 
@@ -112,7 +146,7 @@ export default function Form({ onSubmit }: FormProps) {
             htmlFor="goal"
             className="text-sm font-medium text-slate-700 mb-1"
           >
-            Goal
+            Objetivo
           </label>
           <select
             id="goal"
@@ -120,11 +154,48 @@ export default function Form({ onSubmit }: FormProps) {
             onChange={(e) => setGoal(e.target.value as Goal)}
             className="rounded-lg border-slate-300 focus:border-indigo-500 focus:ring-indigo-500 px-3 py-2"
           >
-            <option value="strength">Strength</option>
-            <option value="hypertrophy">Hypertrophy</option>
-            <option value="endurance">Endurance</option>
+            <option value="strength">Fuerza</option>
+            <option value="hypertrophy">Hipertrofia</option>
+            <option value="endurance">Resistencia</option>
           </select>
         </div>
+
+        <div className="flex flex-col">
+          <label
+            htmlFor="daysPerWeek"
+            className="text-sm font-medium text-slate-700 mb-1"
+          >
+            Días a la semana que pensás entrenar
+          </label>
+          <input
+            id="daysPerWeek"
+            type="number"
+            min={1}
+            max={7}
+            value={daysPerWeek}
+            onChange={(e) => setDaysPerWeek(e.target.value)}
+            className="rounded-lg border-slate-300 focus:border-indigo-500 focus:ring-indigo-500 px-3 py-2"
+            placeholder="ej., 3"
+            required
+          />
+        </div>
+      </div>
+
+      <div className="mt-4">
+        <label
+          htmlFor="observations"
+          className="text-sm font-medium text-slate-700 mb-1 block"
+        >
+          Observaciones
+        </label>
+        <textarea
+          id="observations"
+          value={observations}
+          onChange={(e) => setObservations(e.target.value)}
+          className="w-full rounded-lg border-slate-300 focus:border-indigo-500 focus:ring-indigo-500 px-3 py-2"
+          placeholder="Ej: Tengo una lesión en la rodilla izquierda, problemas de espalda, etc."
+          rows={4}
+        />
       </div>
 
       <div className="text-center mt-6 ">
@@ -132,7 +203,7 @@ export default function Form({ onSubmit }: FormProps) {
           type="submit"
           className="w-full md:w-auto px-5 py-2.5 rounded-lg bg-indigo-600 text-white font-medium hover:bg-indigo-700 transition"
         >
-          Generate routine
+          Generar rutina
         </button>
       </div>
     </form>

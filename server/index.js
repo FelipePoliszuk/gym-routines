@@ -29,11 +29,7 @@ if (!rawKey) {
 }
 const genAI = new GoogleGenerativeAI(rawKey);
 const isDev = process.env.NODE_ENV !== "production";
-const MODEL_NAME = (
-  process.env.GEMINI_MODEL ||
-  process.env.GOOGLE_MODEL ||
-  "gemini-2.5-flash"
-).trim();
+const MODEL_NAME = "gemini-2.5-flash";
 
 // Endpoint de salud
 app.get("/health", (req, res) => {
@@ -52,7 +48,8 @@ app.post("/api/generate-routine", limiter, async (req, res) => {
         .status(500)
         .json({ error: "El servidor no tiene configurada una API key." });
     }
-    const { age, weight, experience, goal } = req.body;
+    const { age, weight, experience, goal, genre, daysPerWeek, observations } =
+      req.body;
 
     const model = genAI.getGenerativeModel({
       model: MODEL_NAME,
@@ -61,19 +58,56 @@ app.post("/api/generate-routine", limiter, async (req, res) => {
       },
     });
 
-    const prompt = `
+    const genreText =
+      genre === "male" ? "masculino" : genre === "female" ? "femenino" : "otro";
+    const experienceText =
+      experience === "beginner"
+        ? "principiante"
+        : experience === "intermediate"
+        ? "intermedio"
+        : "avanzado";
+    const goalText =
+      goal === "strength"
+        ? "fuerza"
+        : goal === "hypertrophy"
+        ? "hipertrofia"
+        : "resistencia";
+
+    let prompt = `
       Crea una rutina de gimnasio detallada para una persona con las siguientes características:
       - Edad: ${age} años
       - Peso: ${weight} kg
-      - Experiencia en el gimnasio: ${experience}
-      - Objetivo principal: ${goal}
+      - Género: ${genreText}
+      - Experiencia en el gimnasio: ${experienceText}
+      - Objetivo principal: ${goalText}
+      - Días disponibles por semana: ${daysPerWeek}
+    `;
 
-      La rutina debe estar diseñada para ser progresiva durante 4 semanas.
+    if (observations && observations.trim()) {
+      prompt += `
+      
+      ⚠️ OBSERVACIONES MUY IMPORTANTES - DEBES ADAPTAR LA RUTINA SEGÚN ESTAS INDICACIONES:
+      ${observations}
+      
+      INSTRUCCIONES CRÍTICAS:
+      - DEBES leer cuidadosamente las observaciones anteriores
+      - EVITA ejercicios que puedan agravar las lesiones o condiciones mencionadas
+      - SUSTITUYE ejercicios peligrosos por alternativas seguras
+      - ADAPTA el volumen y la intensidad según las limitaciones del usuario
+      - INCLUYE ejercicios de rehabilitación o fortalecimiento si es pertinente
+      - Menciona en la descripción de la rutina que ha sido adaptada según las observaciones
+      `;
+    }
+
+    prompt += `
+
+      IMPORTANTE: La rutina debe estar diseñada para exactamente ${daysPerWeek} días por semana.
+      
       Tu respuesta DEBE ser únicamente un objeto JSON válido, sin ningún texto o formato adicional.
       El JSON debe seguir esta estructura exacta:
       {
         "title": "Un título descriptivo para la rutina",
-        "description": "Un resumen del perfil y objetivo del usuario",
+        "description": "Un resumen del perfil y objetivo del usuario (menciona las adaptaciones si hay observaciones)",
         "days": [
           {
             "day": "Día 1 - Enfoque en Pecho y Tríceps",
