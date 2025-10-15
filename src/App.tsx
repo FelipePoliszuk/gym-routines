@@ -31,13 +31,13 @@ function App() {
       );
 
       if (!response.ok) {
-        throw new Error("La respuesta del servidor no fue exitosa.");
+        throw new Error("Server response was not successful.");
       }
 
       const newRoutine: Routine = await response.json();
       setRoutine(newRoutine);
     } catch (err) {
-      setError("No se pudo generar la rutina. Inténtalo de nuevo más tarde.");
+      setError("Could not generate routine. Please try again later.");
       console.error(err);
     } finally {
       setIsLoading(false);
@@ -79,7 +79,9 @@ function App() {
           <Form onSubmit={handleGenerate} />
 
           {isLoading && (
-            <p className="text-center animate-pulse">Generando tu rutina...</p>
+            <p className="text-center animate-pulse">
+              Generating your routine...
+            </p>
           )}
           {error && <p className="text-center text-red-500">{error}</p>}
           {routine && !isLoading && (

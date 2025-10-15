@@ -70,7 +70,7 @@ export default function Form({ onSubmit }: FormProps) {
             htmlFor="age"
             className="text-sm font-medium text-slate-700 mb-1"
           >
-            Edad
+            Age
           </label>
           <input
             id="age"
@@ -79,7 +79,7 @@ export default function Form({ onSubmit }: FormProps) {
             value={age}
             onChange={(e) => setAge(e.target.value)}
             className="rounded-lg border-slate-300 focus:border-indigo-500 focus:ring-indigo-500 px-3 py-2"
-            placeholder="ej., 28"
+            placeholder="e.g., 28"
             required
           />
         </div>
@@ -89,7 +89,7 @@ export default function Form({ onSubmit }: FormProps) {
             htmlFor="weight"
             className="text-sm font-medium text-slate-700 mb-1"
           >
-            Peso (kg)
+            Weight (kg)
           </label>
           <input
             id="weight"
@@ -98,7 +98,7 @@ export default function Form({ onSubmit }: FormProps) {
             value={weight}
             onChange={(e) => setWeight(e.target.value)}
             className="rounded-lg border-slate-300 focus:border-indigo-500 focus:ring-indigo-500 px-3 py-2"
-            placeholder="ej., 70"
+            placeholder="e.g., 70"
             required
           />
         </div>
@@ -108,7 +108,7 @@ export default function Form({ onSubmit }: FormProps) {
             htmlFor="genre"
             className="text-sm font-medium text-slate-700 mb-1"
           >
-            Género
+            Gender
           </label>
           <select
             id="genre"
@@ -116,9 +116,9 @@ export default function Form({ onSubmit }: FormProps) {
             onChange={(e) => setGenre(e.target.value as Genre)}
             className="rounded-lg border-slate-300 focus:border-indigo-500 focus:ring-indigo-500 px-3 py-2"
           >
-            <option value="male">Masculino</option>
-            <option value="female">Femenino</option>
-            <option value="other">Otro</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
           </select>
         </div>
 
@@ -127,7 +127,7 @@ export default function Form({ onSubmit }: FormProps) {
             htmlFor="experience"
             className="text-sm font-medium text-slate-700 mb-1"
           >
-            Experiencia
+            Experience
           </label>
           <select
             id="experience"
@@ -135,9 +135,9 @@ export default function Form({ onSubmit }: FormProps) {
             onChange={(e) => setExperience(e.target.value as Experience)}
             className="rounded-lg border-slate-300 focus:border-indigo-500 focus:ring-indigo-500 px-3 py-2"
           >
-            <option value="beginner">Principiante</option>
-            <option value="intermediate">Intermedio</option>
-            <option value="advanced">Avanzado</option>
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
           </select>
         </div>
 
@@ -146,7 +146,7 @@ export default function Form({ onSubmit }: FormProps) {
             htmlFor="goal"
             className="text-sm font-medium text-slate-700 mb-1"
           >
-            Objetivo
+            Goal
           </label>
           <select
             id="goal"
@@ -154,9 +154,9 @@ export default function Form({ onSubmit }: FormProps) {
             onChange={(e) => setGoal(e.target.value as Goal)}
             className="rounded-lg border-slate-300 focus:border-indigo-500 focus:ring-indigo-500 px-3 py-2"
           >
-            <option value="strength">Fuerza</option>
-            <option value="hypertrophy">Hipertrofia</option>
-            <option value="endurance">Resistencia</option>
+            <option value="strength">Strength</option>
+            <option value="hypertrophy">Hypertrophy</option>
+            <option value="endurance">Endurance</option>
           </select>
         </div>
 
@@ -165,7 +165,7 @@ export default function Form({ onSubmit }: FormProps) {
             htmlFor="daysPerWeek"
             className="text-sm font-medium text-slate-700 mb-1"
           >
-            Días a la semana que pensás entrenar
+            Days per week you plan to train
           </label>
           <input
             id="daysPerWeek"
@@ -175,7 +175,7 @@ export default function Form({ onSubmit }: FormProps) {
             value={daysPerWeek}
             onChange={(e) => setDaysPerWeek(e.target.value)}
             className="rounded-lg border-slate-300 focus:border-indigo-500 focus:ring-indigo-500 px-3 py-2"
-            placeholder="ej., 3"
+            placeholder="e.g., 3"
             required
           />
         </div>
@@ -186,14 +186,14 @@ export default function Form({ onSubmit }: FormProps) {
           htmlFor="observations"
           className="text-sm font-medium text-slate-700 mb-1 block"
         >
-          Observaciones
+          Observations
         </label>
         <textarea
           id="observations"
           value={observations}
           onChange={(e) => setObservations(e.target.value)}
           className="w-full rounded-lg border-slate-300 focus:border-indigo-500 focus:ring-indigo-500 px-3 py-2"
-          placeholder="Ej: Tengo una lesión en la rodilla izquierda, problemas de espalda, etc."
+          placeholder="E.g.: I have a knee injury, back problems, etc."
           rows={4}
         />
       </div>
@@ -203,7 +203,7 @@ export default function Form({ onSubmit }: FormProps) {
           type="submit"
           className="w-full md:w-auto px-5 py-2.5 rounded-lg bg-indigo-600 text-white font-medium hover:bg-indigo-700 transition"
         >
-          Generar rutina
+          Generate routine
         </button>
       </div>
     </form>
