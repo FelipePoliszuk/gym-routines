@@ -10,10 +10,7 @@ Una aplicación web moderna que genera rutinas de gimnasio personalizadas utiliz
 ## ✨ Características
 
 - 🤖 **Generación con IA**: Utiliza Google Generative AI (Gemini) para crear rutinas personalizadas
-- 📱 **Diseño Responsive**: Funciona perfectamente en móviles, tablets y desktop
 - 🎯 **Personalización Completa**: Adapta rutinas según edad, peso, experiencia, objetivos y lesiones
-- ⚡ **Rendimiento Optimizado**: Construido con Vite y React para una carga ultra rápida
-- 🎨 **UI/UX Moderno**: Interfaz elegante con Tailwind CSS y animaciones suaves
 - 🔒 **Rate Limiting**: Protección contra abuso de API
 - 🌐 **Serverless**: Backend desplegable en Vercel con funciones serverless
 
@@ -24,16 +21,12 @@ Una aplicación web moderna que genera rutinas de gimnasio personalizadas utiliz
 - **React 19** - Biblioteca de UI
 - **TypeScript** - Tipado estático
 - **Vite** - Build tool y dev server
-- **Tailwind CSS** - Framework de CSS utility-first
-- **React Hooks** - Manejo de estado moderno
+- **Tailwind CSS** - Framework de CSS
 
 ### Backend
 
 - **Vercel Serverless Functions** - Backend serverless
 - **Google Generative AI** - Modelo Gemini 2.5 Flash
-- **Rate Limiting** - Protección contra abuso
-
-## 📦 Instalación Local
 
 ## 🎯 Uso
 
@@ -59,7 +52,7 @@ Una aplicación web moderna que genera rutinas de gimnasio personalizadas utiliz
 
 ## 👨‍💻 Autor
 
-**Tu Nombre**
+**Felipe Poliszuk**
 
 - Portfolio: [https://felipepoliszuk.vercel.app](https://felipepoliszuk.vercel.app)
-- GitHub: [@tu-usuario](https://github.com/tu-usuario)
+- GitHub: [@FelipePoliszuk](https://github.com/FelipePoliszuk)
