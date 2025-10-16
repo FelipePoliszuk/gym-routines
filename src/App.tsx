@@ -19,16 +19,13 @@ function App() {
     setRoutine(null);
 
     try {
-      const response = await fetch(
-        "http://localhost:3001/api/generate-routine",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(data),
-        }
-      );
+      const response = await fetch("/api/generate-routine", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
 
       if (!response.ok) {
         throw new Error("Server response was not successful.");
@@ -79,9 +76,21 @@ function App() {
           <Form onSubmit={handleGenerate} />
 
           {isLoading && (
-            <p className="text-center animate-pulse">
-              Generating your routine...
-            </p>
+            <div className="text-center space-y-3 py-8">
+              <div className="flex items-center justify-center gap-3">
+                <div className="w-6 h-6 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
+                <p className="text-lg font-medium text-slate-900 animate-pulse">
+                  Generating your routine...
+                </p>
+              </div>
+              <p className="text-sm text-slate-600">
+                ⏱️ This process takes approximately{" "}
+                <span className="font-semibold">15 seconds</span>
+              </p>
+              <p className="text-xs text-slate-500 italic">
+                Please wait, the routine is being generated...
+              </p>
+            </div>
           )}
           {error && <p className="text-center text-red-500">{error}</p>}
           {routine && !isLoading && (

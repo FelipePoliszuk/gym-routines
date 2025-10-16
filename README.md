@@ -1,69 +1,65 @@
-# React + TypeScript + Vite
+# 💪 Gym Routines - AI-Powered Workout Generator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Una aplicación web moderna que genera rutinas de gimnasio personalizadas utilizando Inteligencia Artificial (Google Gemini).
 
-Currently, two official plugins are available:
+![Tech Stack](https://img.shields.io/badge/React-19.1.1-61DAFB?logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.8.3-3178C6?logo=typescript)
+![Vite](https://img.shields.io/badge/Vite-7.1.2-646CFF?logo=vite)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-4.1.12-38B2AC?logo=tailwind-css)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## ✨ Características
 
-## Expanding the ESLint configuration
+- 🤖 **Generación con IA**: Utiliza Google Generative AI (Gemini) para crear rutinas personalizadas
+- 📱 **Diseño Responsive**: Funciona perfectamente en móviles, tablets y desktop
+- 🎯 **Personalización Completa**: Adapta rutinas según edad, peso, experiencia, objetivos y lesiones
+- ⚡ **Rendimiento Optimizado**: Construido con Vite y React para una carga ultra rápida
+- 🎨 **UI/UX Moderno**: Interfaz elegante con Tailwind CSS y animaciones suaves
+- 🔒 **Rate Limiting**: Protección contra abuso de API
+- 🌐 **Serverless**: Backend desplegable en Vercel con funciones serverless
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🛠️ Tecnologías
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Frontend
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+- **React 19** - Biblioteca de UI
+- **TypeScript** - Tipado estático
+- **Vite** - Build tool y dev server
+- **Tailwind CSS** - Framework de CSS utility-first
+- **React Hooks** - Manejo de estado moderno
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### Backend
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+- **Vercel Serverless Functions** - Backend serverless
+- **Google Generative AI** - Modelo Gemini 2.5 Flash
+- **Rate Limiting** - Protección contra abuso
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 📦 Instalación Local
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 🎯 Uso
+
+1. **Completa el formulario** con tus datos:
+
+   - Edad
+   - Peso
+   - Género
+   - Nivel de experiencia (Principiante, Intermedio, Avanzado)
+   - Objetivo (Fuerza, Hipertrofia, Resistencia)
+   - Días por semana para entrenar
+   - Observaciones especiales (lesiones, limitaciones, etc.)
+
+2. **Haz clic en "Generate routine"**
+
+3. **Espera ~15 segundos** mientras la IA genera tu rutina personalizada
+
+4. **Recibe tu rutina** con:
+   - Título descriptivo
+   - Resumen personalizado
+   - Ejercicios detallados por día
+   - Series y repeticiones para cada ejercicio
+
+## 👨‍💻 Autor
+
+**Tu Nombre**
+
+- Portfolio: [https://felipepoliszuk.vercel.app](https://felipepoliszuk.vercel.app)
+- GitHub: [@tu-usuario](https://github.com/tu-usuario)
