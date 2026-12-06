@@ -2,7 +2,7 @@
 
 ![CI](https://github.com/FelipePoliszuk/gym-routines/actions/workflows/ci.yml/badge.svg)
 
-Genera una rutina de gimnasio con inteligencia artificial a partir de la edad, el peso, la experiencia, el objetivo y los días disponibles. También tiene en cuenta lesiones u otras observaciones. Está publicada en https://gym-routines-ygr.vercel.app.
+Genera una rutina de gimnasio con inteligencia artificial a partir de la edad, el peso, la experiencia, el objetivo y los días disponibles. También tiene en cuenta lesiones u otras observaciones. La rutina se puede copiar como texto, imprimir o guardar en PDF. Está publicada en https://gym-routines-ygr.vercel.app.
 
 Es una app de React con TypeScript y Tailwind CSS. El navegador nunca habla con Gemini: llama a una función serverless de Vercel que valida los datos, le pide la rutina a Google Gemini y controla la respuesta antes de devolverla. La clave de la API queda en el servidor.
 
@@ -51,9 +51,12 @@ En local se leen de `.env`, que git ignora. En Vercel se cargan en las variables
 api/
   generate-routine.js   función serverless: método, límite por IP, validación y errores
   _lib/                 validación, prompt, cliente de Gemini, rate limit y sus tests
+public/                 favicon, ícono para iOS e imagen de vista previa para redes
 src/
-  components/           Header, Hero, Form, RoutineCard y Footer
-  lib/routine.ts        tipos, límites del formulario y llamada a la API
+  assets/               imagen del hero en WebP
+  components/           Header, Hero, Form, ChoiceGroup, RoutineSkeleton, ErrorAlert,
+                        RoutineCard, Footer e íconos SVG
+  lib/routine.ts        tipos, límites, llamada a la API y formato del resultado
 vite.config.ts          plugin que sirve la función de api/ durante el desarrollo
 ```
 
@@ -68,6 +71,8 @@ GitHub Actions corre lint, tests y build en cada push a `main` y en cada pull re
 - La carpeta `api/_lib/` empieza con guion bajo para que Vercel no publique sus archivos como funciones. Por eso los tests de la función también están ahí.
 - El límite es de 15 pedidos cada 15 minutos por IP y se guarda en memoria. En Vercel cada instancia lleva su propia cuenta, así que frena el abuso pero no es un límite global exacto.
 - La API no manda encabezados CORS: desde el navegador solo la puede usar la propia app.
+- La tipografía Inter se sirve desde el propio sitio con `@fontsource-variable/inter`, sin pedidos a Google Fonts.
+- Las etiquetas Open Graph de `index.html` apuntan a la URL de producción. Si cambia el dominio, hay que actualizarlas.
 
 ## Autor
 

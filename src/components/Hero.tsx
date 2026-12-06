@@ -1,57 +1,52 @@
+import type { ReactNode } from "react";
+import { CheckCircleIcon } from "./icons";
+
 interface HeroProps {
   imageSrc: string;
-  onCtaClick: () => void;
+  /** The form, shown beside the text on large screens and below it on small ones. */
+  children: ReactNode;
 }
 
-export default function Hero({ imageSrc, onCtaClick }: HeroProps) {
-  const handleClick: React.MouseEventHandler<HTMLAnchorElement> = (e) => {
-    e.preventDefault();
-    onCtaClick();
-  };
+const HIGHLIGHTS = ["Free, no sign-up", "Adapts to injuries", "Fits the days you can train"];
 
+export default function Hero({ imageSrc, children }: HeroProps) {
   return (
-    <section className="min-h-screen flex items-center px-4 pt-24 md:pt-28 pb-16 overflow-hidden relative">
+    <section className="relative isolate overflow-hidden bg-neutral-950 print:hidden">
       <img
         src={imageSrc}
-        alt="Gym background"
-        className="absolute inset-0 w-full h-full object-cover object-center opacity-70"
+        alt=""
+        fetchPriority="high"
+        className="absolute inset-0 -z-20 h-full w-full object-cover object-[center_30%]"
       />
-      <div className="relative z-10 max-w-6xl md:ml-[25px] flex justify-center">
-        <div className="backdrop-blur-sm rounded-2xl p-6 md:p-8 shadow-2xl">
-          <h1 className="mt-2 text-3xl md:text-6xl font-extrabold leading-tight text-slate-900 max-w-2xl">
-            Don't stop until you make it
-          </h1>
-          <p className="mt-6 text-slate-800">
-            Design a simple routine to start today. Take the first step and improve each week.
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-neutral-950/75 lg:bg-transparent lg:bg-linear-to-r lg:from-neutral-950 lg:via-neutral-950/85 lg:to-neutral-950/40"
+      />
+
+      <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 pt-24 pb-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] lg:gap-16 lg:pt-28 lg:pb-20">
+        <div className="text-white">
+          <p className="inline-flex rounded-full bg-white/10 px-3 py-1 text-sm font-medium text-indigo-200 ring-1 ring-white/15 ring-inset">
+            AI workout planner
           </p>
-          <div className="mt-6">
-            <a
-              href="#generator"
-              onClick={handleClick}
-              className="inline-block px-6 py-3 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 shadow"
-            >
-              Create your routine
-            </a>
-          </div>
+          <h1 className="mt-5 text-4xl font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+            Your gym routine, ready in seconds
+          </h1>
+          <p className="mt-4 max-w-xl text-base text-pretty text-neutral-300 sm:mt-5 sm:text-lg">
+            Tell us about yourself and how often you can train. You get a weekly plan built
+            around your goal, your level and any injuries.
+          </p>
+          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-neutral-200 sm:mt-8">
+            {HIGHLIGHTS.map((text) => (
+              <li key={text} className="flex items-center gap-2">
+                <CheckCircleIcon className="size-5 text-indigo-400" />
+                {text}
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 md:h-40 bg-gradient-to-b from-transparent to-white z-10" />
-
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20">
-        <a
-          href="#generator"
-          onClick={handleClick}
-          aria-label="Scroll down"
-          className="bg-white/70 backdrop-blur shadow-lg hover:bg-white transition animate-pulse text-slate-900 "
-        >
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-slate-900">
-            <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="animate-bounce" />
-          </svg>
-        </a>
+        {children}
       </div>
     </section>
   );
 }
-
-
