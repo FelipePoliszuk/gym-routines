@@ -1,41 +1,39 @@
-import { useState, useRef } from "react";
-import Form, { type FormData } from "./components/Form";
-import RoutineCard, { type Routine } from "./components/RoutineCard";
+import { useEffect, useRef, useState } from "react";
+import Form from "./components/Form";
+import RoutineCard from "./components/RoutineCard";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Hero from "./components/Hero";
-import "./App.css";
+import { requestRoutine, type Routine, type RoutineRequest } from "./lib/routine";
 import gymMan from "./assets/gym-man.jpg";
 
 function App() {
   const [routine, setRoutine] = useState<Routine | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const generatorRef = useRef<HTMLDivElement | null>(null);
+  const generatorRef = useRef<HTMLElement | null>(null);
+  const resultRef = useRef<HTMLDivElement | null>(null);
 
-  const handleGenerate = async (data: FormData) => {
+  // Bring the new routine into view: it renders below the form.
+  useEffect(() => {
+    if (routine) {
+      resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [routine]);
+
+  const handleGenerate = async (request: RoutineRequest) => {
     setIsLoading(true);
     setError(null);
     setRoutine(null);
 
     try {
-      const response = await fetch("/api/generate-routine", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-      });
-
-      if (!response.ok) {
-        throw new Error("Server response was not successful.");
-      }
-
-      const newRoutine: Routine = await response.json();
-      setRoutine(newRoutine);
+      setRoutine(await requestRoutine(request));
     } catch (err) {
-      setError("Could not generate routine. Please try again later.");
-      console.error(err);
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Could not generate the routine. Please try again later."
+      );
     } finally {
       setIsLoading(false);
     }
@@ -53,7 +51,11 @@ function App() {
       <Header />
       <Hero imageSrc={gymMan} onCtaClick={scrollToGenerator} />
 
-      <section ref={generatorRef} className="relative overflow-hidden">
+      <section
+        id="generator"
+        ref={generatorRef}
+        className="relative overflow-hidden scroll-mt-16"
+      >
         <div className="absolute inset-0">
           <img
             src={gymMan}
@@ -73,28 +75,31 @@ function App() {
             </p>
           </header>
 
-          <Form onSubmit={handleGenerate} />
+          <Form onSubmit={handleGenerate} isSubmitting={isLoading} />
 
           {isLoading && (
-            <div className="text-center space-y-3 py-8">
+            <div role="status" className="text-center space-y-2 py-8">
               <div className="flex items-center justify-center gap-3">
-                <div className="w-6 h-6 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
+                <div
+                  aria-hidden="true"
+                  className="w-6 h-6 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin"
+                ></div>
                 <p className="text-lg font-medium text-slate-900 animate-pulse">
                   Generating your routine...
                 </p>
               </div>
               <p className="text-sm text-slate-600">
-                ⏱️ This process takes approximately{" "}
-                <span className="font-semibold">15 seconds</span>
-              </p>
-              <p className="text-xs text-slate-500 italic">
-                Please wait, the routine is being generated...
+                This usually takes a few seconds.
               </p>
             </div>
           )}
-          {error && <p className="text-center text-red-500">{error}</p>}
+          {error && (
+            <p role="alert" className="text-center text-red-500">
+              {error}
+            </p>
+          )}
           {routine && !isLoading && (
-            <div className="pt-2">
+            <div ref={resultRef} className="pt-2 scroll-mt-20">
               <RoutineCard routine={routine} />
             </div>
           )}

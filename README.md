@@ -1,58 +1,74 @@
-# 💪 Gym Routines - AI-Powered Workout Generator
+# Gym Routines
 
-Una aplicación web moderna que genera rutinas de gimnasio personalizadas utilizando Inteligencia Artificial (Google Gemini).
+![CI](https://github.com/FelipePoliszuk/gym-routines/actions/workflows/ci.yml/badge.svg)
 
-![Tech Stack](https://img.shields.io/badge/React-19.1.1-61DAFB?logo=react)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.8.3-3178C6?logo=typescript)
-![Vite](https://img.shields.io/badge/Vite-7.1.2-646CFF?logo=vite)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-4.1.12-38B2AC?logo=tailwind-css)
+Genera una rutina de gimnasio con inteligencia artificial a partir de la edad, el peso, la experiencia, el objetivo y los días disponibles. También tiene en cuenta lesiones u otras observaciones. Está publicada en https://gym-routines-ygr.vercel.app.
 
-## ✨ Características
+Es una app de React con TypeScript y Tailwind CSS. El navegador nunca habla con Gemini: llama a una función serverless de Vercel que valida los datos, le pide la rutina a Google Gemini y controla la respuesta antes de devolverla. La clave de la API queda en el servidor.
 
-- 🤖 **Generación con IA**: Utiliza Google Generative AI (Gemini) para crear rutinas personalizadas
-- 🎯 **Personalización Completa**: Adapta rutinas según edad, peso, experiencia, objetivos y lesiones
-- 🔒 **Rate Limiting**: Protección contra abuso de API
-- 🌐 **Serverless**: Backend desplegable en Vercel con funciones serverless
+## Cómo funciona
 
-## 🛠️ Tecnologías
+1. El formulario valida los datos y los manda a `POST /api/generate-routine`.
+2. La función limita los pedidos por IP, vuelve a validar los datos y arma el prompt.
+3. Gemini responde un JSON que sigue un schema con la forma de la rutina.
+4. La función revisa ese JSON y lo devuelve. Si algo falla, el front muestra un mensaje claro.
 
-### Frontend
+## Requisitos
 
-- **React 19** - Biblioteca de UI
-- **TypeScript** - Tipado estático
-- **Vite** - Build tool y dev server
-- **Tailwind CSS** - Framework de CSS
+- Node.js 22 o superior.
+- Una clave de la API de Gemini. Se crea en [Google AI Studio](https://aistudio.google.com/app/apikey).
 
-### Backend
+## Puesta en marcha
 
-- **Vercel Serverless Functions** - Backend serverless
-- **Google Generative AI** - Modelo Gemini 2.5 Flash
+```bash
+npm install
+cp .env.example .env   # completar GOOGLE_API_KEY
+npm run dev            # app y API en http://localhost:5173
+```
 
-## 🎯 Uso
+## Comandos
 
-1. **Completa el formulario** con tus datos:
+```bash
+npm run dev       # servidor local con la app y la API
+npm test          # tests con Vitest
+npm run lint      # ESLint
+npm run build     # chequeo de tipos y build en dist/
+npm run preview   # servir dist/ para revisar el build (sin la API)
+```
 
-   - Edad
-   - Peso
-   - Género
-   - Nivel de experiencia (Principiante, Intermedio, Avanzado)
-   - Objetivo (Fuerza, Hipertrofia, Resistencia)
-   - Días por semana para entrenar
-   - Observaciones especiales (lesiones, limitaciones, etc.)
+## Variables de entorno
 
-2. **Haz clic en "Generate routine"**
+| Variable | Uso |
+|---|---|
+| `GOOGLE_API_KEY` | Clave de la API de Gemini. Obligatoria. |
+| `GEMINI_MODEL` | Modelo de Gemini. Opcional, por defecto `gemini-3.5-flash-lite`. |
 
-3. **Espera ~15 segundos** mientras la IA genera tu rutina personalizada
+En local se leen de `.env`, que git ignora. En Vercel se cargan en las variables de entorno del proyecto.
 
-4. **Recibe tu rutina** con:
-   - Título descriptivo
-   - Resumen personalizado
-   - Ejercicios detallados por día
-   - Series y repeticiones para cada ejercicio
+## Estructura
 
-## 👨‍💻 Autor
+```
+api/
+  generate-routine.js   función serverless: método, límite por IP, validación y errores
+  _lib/                 validación, prompt, cliente de Gemini, rate limit y sus tests
+src/
+  components/           Header, Hero, Form, RoutineCard y Footer
+  lib/routine.ts        tipos, límites del formulario y llamada a la API
+vite.config.ts          plugin que sirve la función de api/ durante el desarrollo
+```
 
-**Felipe Poliszuk**
+## Publicación
 
-- Portfolio: [https://felipepoliszuk.vercel.app](https://felipepoliszuk.vercel.app)
-- GitHub: [@FelipePoliszuk](https://github.com/FelipePoliszuk)
+En Vercel, `dist/` se publica como sitio estático y cada archivo de `api/` como una función. Solo hace falta cargar `GOOGLE_API_KEY` en el proyecto.
+
+GitHub Actions corre lint, tests y build en cada push a `main` y en cada pull request.
+
+## Notas
+
+- La carpeta `api/_lib/` empieza con guion bajo para que Vercel no publique sus archivos como funciones. Por eso los tests de la función también están ahí.
+- El límite es de 15 pedidos cada 15 minutos por IP y se guarda en memoria. En Vercel cada instancia lleva su propia cuenta, así que frena el abuso pero no es un límite global exacto.
+- La API no manda encabezados CORS: desde el navegador solo la puede usar la propia app.
+
+## Autor
+
+Felipe Poliszuk. Más proyectos en https://felipepoliszuk.vercel.app.

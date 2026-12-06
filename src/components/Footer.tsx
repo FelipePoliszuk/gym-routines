@@ -7,14 +7,17 @@ export default function Footer() {
             © {new Date().getFullYear()} Gym Routines. All rights reserved.
           </div>
           <nav className="flex items-center gap-4 text-slate-700 text-sm">
-            <a href="#privacy" className="hover:text-indigo-600">Privacy</a>
-            <a href="#terms" className="hover:text-indigo-600">Terms</a>
-            <a target="_blank" href="https://felipepoliszuk.vercel.app/" className="hover:text-indigo-600">Contact</a>
+            <a
+              href="https://felipepoliszuk.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-indigo-600"
+            >
+              Contact
+            </a>
           </nav>
         </div>
       </div>
     </footer>
   );
 }
-
-
