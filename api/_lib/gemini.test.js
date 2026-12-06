@@ -12,7 +12,7 @@ const input = {
   weight: 75,
   experience: "beginner",
   goal: "strength",
-  genre: "male",
+  gender: "male",
   daysPerWeek: 3,
   observations: "",
 };

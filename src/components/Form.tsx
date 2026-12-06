@@ -2,7 +2,7 @@ import { useState } from "react";
 import {
   LIMITS,
   type Experience,
-  type Genre,
+  type Gender,
   type Goal,
   type RoutineRequest,
 } from "../lib/routine";
@@ -20,7 +20,7 @@ export default function Form({ onSubmit, isSubmitting = false }: FormProps) {
   const [weight, setWeight] = useState<string>("");
   const [experience, setExperience] = useState<Experience>("beginner");
   const [goal, setGoal] = useState<Goal>("strength");
-  const [genre, setGenre] = useState<Genre>("male");
+  const [gender, setGender] = useState<Gender>("male");
   const [daysPerWeek, setDaysPerWeek] = useState<string>("3");
   const [observations, setObservations] = useState<string>("");
 
@@ -47,7 +47,7 @@ export default function Form({ onSubmit, isSubmitting = false }: FormProps) {
       weight: weightNum,
       experience,
       goal,
-      genre,
+      gender,
       daysPerWeek: daysNum,
       observations: observations.trim(),
     });
@@ -103,15 +103,15 @@ export default function Form({ onSubmit, isSubmitting = false }: FormProps) {
 
         <div className="flex flex-col">
           <label
-            htmlFor="genre"
+            htmlFor="gender"
             className="text-sm font-medium text-slate-700 mb-1"
           >
             Gender
           </label>
           <select
-            id="genre"
-            value={genre}
-            onChange={(e) => setGenre(e.target.value as Genre)}
+            id="gender"
+            value={gender}
+            onChange={(e) => setGender(e.target.value as Gender)}
             className="rounded-lg border-slate-300 focus:border-indigo-500 focus:ring-indigo-500 px-3 py-2"
           >
             <option value="male">Male</option>

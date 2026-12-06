@@ -1,13 +1,13 @@
 export type Experience = "beginner" | "intermediate" | "advanced";
 export type Goal = "strength" | "hypertrophy" | "endurance";
-export type Genre = "male" | "female" | "other";
+export type Gender = "male" | "female" | "other";
 
 export interface RoutineRequest {
   age: number;
   weight: number;
   experience: Experience;
   goal: Goal;
-  genre: Genre;
+  gender: Gender;
   daysPerWeek: number;
   observations: string;
 }

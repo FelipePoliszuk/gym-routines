@@ -11,7 +11,7 @@ const validInput = {
   weight: 75.5,
   experience: "beginner",
   goal: "strength",
-  genre: "male",
+  gender: "male",
   daysPerWeek: 3,
   observations: "",
 };
@@ -70,7 +70,7 @@ describe("validateRoutineInput", () => {
     ["daysPerWeek", { daysPerWeek: 3.5 }],
     ["experience", { experience: "expert" }],
     ["goal", { goal: "cardio" }],
-    ["genre", { genre: "unknown" }],
+    ["gender", { gender: "unknown" }],
     ["observations", { observations: 123 }],
     [
       "observations",

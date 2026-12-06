@@ -8,7 +8,7 @@
  * @property {number} weight
  * @property {"beginner" | "intermediate" | "advanced"} experience
  * @property {"strength" | "hypertrophy" | "endurance"} goal
- * @property {"male" | "female" | "other"} genre
+ * @property {"male" | "female" | "other"} gender
  * @property {number} daysPerWeek
  * @property {string} observations
  *
@@ -26,7 +26,7 @@ export const LIMITS = Object.freeze({
 
 export const EXPERIENCE_LEVELS = ["beginner", "intermediate", "advanced"];
 export const GOALS = ["strength", "hypertrophy", "endurance"];
-export const GENRES = ["male", "female", "other"];
+export const GENDERS = ["male", "female", "other"];
 
 const isObject = (value) =>
   typeof value === "object" && value !== null && !Array.isArray(value);
@@ -48,7 +48,7 @@ export function validateRoutineInput(body) {
     return { ok: false, error: "The request body must be a JSON object." };
   }
 
-  const { age, weight, experience, goal, genre, daysPerWeek } = body;
+  const { age, weight, experience, goal, gender, daysPerWeek } = body;
   const observations = body.observations ?? "";
 
   if (!isNumberInRange(age, LIMITS.age)) {
@@ -78,7 +78,7 @@ export function validateRoutineInput(body) {
   if (!GOALS.includes(goal)) {
     return { ok: false, error: "Invalid goal." };
   }
-  if (!GENRES.includes(genre)) {
+  if (!GENDERS.includes(gender)) {
     return { ok: false, error: "Invalid gender." };
   }
   if (typeof observations !== "string") {
@@ -98,7 +98,7 @@ export function validateRoutineInput(body) {
       weight,
       experience,
       goal,
-      genre,
+      gender,
       daysPerWeek,
       observations: observations.trim(),
     },
@@ -112,14 +112,14 @@ export function validateRoutineInput(body) {
  * @returns {string}
  */
 export function buildPrompt(input) {
-  const { age, weight, experience, goal, genre, daysPerWeek, observations } =
+  const { age, weight, experience, goal, gender, daysPerWeek, observations } =
     input;
 
   const lines = [
     "Create a detailed gym routine for a person with these characteristics:",
     `- Age: ${age} years`,
     `- Weight: ${weight} kg`,
-    `- Gender: ${genre}`,
+    `- Gender: ${gender}`,
     `- Gym experience: ${experience}`,
     `- Main goal: ${goal}`,
     `- Available days per week: ${daysPerWeek}`,
