@@ -56,9 +56,15 @@ export default function Form({ onSubmit, isSubmitting = false }: FormProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="w-full bg-white/70 backdrop-blur rounded-xl shadow p-6 border border-slate-200"
+      aria-labelledby="form-title"
+      className="rounded-2xl bg-white p-6 shadow-2xl ring-1 ring-black/5 sm:p-8"
     >
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <h2 id="form-title" className="text-xl font-semibold text-neutral-900">
+        Create your routine
+      </h2>
+      <p className="mt-1 text-sm text-neutral-500">It takes less than a minute.</p>
+
+      <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="flex flex-col">
           <label
             htmlFor="age"
