@@ -1,40 +1,47 @@
 import { useEffect, useRef, useState } from "react";
-import Form from "./components/Form";
-import RoutineCard from "./components/RoutineCard";
-import Header from "./components/Header";
+import ErrorAlert from "./components/ErrorAlert";
 import Footer from "./components/Footer";
+import Form from "./components/Form";
+import Header from "./components/Header";
 import Hero from "./components/Hero";
+import RoutineCard from "./components/RoutineCard";
+import RoutineSkeleton from "./components/RoutineSkeleton";
 import { requestRoutine, type Routine, type RoutineRequest } from "./lib/routine";
 import heroImage from "./assets/gym-hero.webp";
 
+type Status = "idle" | "loading" | "error" | "success";
+
+const GENERIC_ERROR = "Could not generate the routine. Please try again later.";
+
+/** Scrolls smoothly, unless the user asked the system to reduce motion. */
+function scrollToElement(element: HTMLElement | null) {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  element?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+}
+
 function App() {
+  const [status, setStatus] = useState<Status>("idle");
+  const [request, setRequest] = useState<RoutineRequest | null>(null);
   const [routine, setRoutine] = useState<Routine | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const resultRef = useRef<HTMLDivElement | null>(null);
+  const [error, setError] = useState("");
+  const resultsRef = useRef<HTMLElement | null>(null);
 
-  // Bring the new routine into view: it renders below the form.
+  // The results area is below the form: bring it into view as soon as a request starts.
   useEffect(() => {
-    if (routine) {
-      resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  }, [routine]);
+    if (status === "loading") scrollToElement(resultsRef.current);
+  }, [status]);
 
-  const handleGenerate = async (request: RoutineRequest) => {
-    setIsLoading(true);
-    setError(null);
+  const generate = async (next: RoutineRequest) => {
+    setRequest(next);
     setRoutine(null);
+    setStatus("loading");
 
     try {
-      setRoutine(await requestRoutine(request));
+      setRoutine(await requestRoutine(next));
+      setStatus("success");
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Could not generate the routine. Please try again later."
-      );
-    } finally {
-      setIsLoading(false);
+      setError(err instanceof Error ? err.message : GENERIC_ERROR);
+      setStatus("error");
     }
   };
 
@@ -43,39 +50,21 @@ function App() {
       <Header />
       <main>
         <Hero imageSrc={heroImage}>
-          <Form onSubmit={handleGenerate} isSubmitting={isLoading} />
+          <Form onSubmit={generate} isSubmitting={status === "loading"} />
         </Hero>
 
-        {(isLoading || error || routine) && (
+        {status !== "idle" && request && (
           <section
             id="results"
+            ref={resultsRef}
             aria-label="Your routine"
-            className="mx-auto max-w-3xl px-4 py-12 sm:px-6"
+            className="mx-auto max-w-6xl scroll-mt-4 px-4 py-12 sm:px-6 print:max-w-none print:p-0"
           >
-            {isLoading && (
-              <div role="status" className="text-center space-y-2 py-8">
-                <div className="flex items-center justify-center gap-3">
-                  <div
-                    aria-hidden="true"
-                    className="w-6 h-6 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin"
-                  ></div>
-                  <p className="text-lg font-medium text-neutral-900 animate-pulse">
-                    Generating your routine...
-                  </p>
-                </div>
-                <p className="text-sm text-neutral-600">This usually takes a few seconds.</p>
-              </div>
+            {status === "loading" && <RoutineSkeleton days={request.daysPerWeek} />}
+            {status === "error" && (
+              <ErrorAlert message={error} onRetry={() => generate(request)} />
             )}
-            {error && (
-              <p role="alert" className="text-center text-red-500">
-                {error}
-              </p>
-            )}
-            {routine && !isLoading && (
-              <div ref={resultRef} className="scroll-mt-6">
-                <RoutineCard routine={routine} />
-              </div>
-            )}
+            {status === "success" && routine && <RoutineCard routine={routine} />}
           </section>
         )}
       </main>
