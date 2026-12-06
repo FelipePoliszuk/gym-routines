@@ -1,9 +1,10 @@
 import { useState, useRef } from "react";
-import Form, { type FormData } from "./components/Form";
-import RoutineCard, { type Routine } from "./components/RoutineCard";
+import Form from "./components/Form";
+import RoutineCard from "./components/RoutineCard";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Hero from "./components/Hero";
+import { requestRoutine, type Routine, type RoutineRequest } from "./lib/routine";
 import "./App.css";
 import gymMan from "./assets/gym-man.jpg";
 
@@ -13,29 +14,19 @@ function App() {
   const [error, setError] = useState<string | null>(null);
   const generatorRef = useRef<HTMLDivElement | null>(null);
 
-  const handleGenerate = async (data: FormData) => {
+  const handleGenerate = async (request: RoutineRequest) => {
     setIsLoading(true);
     setError(null);
     setRoutine(null);
 
     try {
-      const response = await fetch("/api/generate-routine", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-      });
-
-      if (!response.ok) {
-        throw new Error("Server response was not successful.");
-      }
-
-      const newRoutine: Routine = await response.json();
-      setRoutine(newRoutine);
+      setRoutine(await requestRoutine(request));
     } catch (err) {
-      setError("Could not generate routine. Please try again later.");
-      console.error(err);
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Could not generate the routine. Please try again later."
+      );
     } finally {
       setIsLoading(false);
     }
@@ -73,7 +64,7 @@ function App() {
             </p>
           </header>
 
-          <Form onSubmit={handleGenerate} />
+          <Form onSubmit={handleGenerate} isSubmitting={isLoading} />
 
           {isLoading && (
             <div className="text-center space-y-3 py-8">
@@ -92,7 +83,11 @@ function App() {
               </p>
             </div>
           )}
-          {error && <p className="text-center text-red-500">{error}</p>}
+          {error && (
+            <p role="alert" className="text-center text-red-500">
+              {error}
+            </p>
+          )}
           {routine && !isLoading && (
             <div className="pt-2">
               <RoutineCard routine={routine} />

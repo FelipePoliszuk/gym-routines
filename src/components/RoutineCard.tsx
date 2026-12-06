@@ -1,9 +1,7 @@
-export type Exercise = { name: string; sets: string; reps: string };
-export type RoutineDay = { day: string; exercises: Exercise[] };
-export type Routine = { title: string; description: string; days: RoutineDay[] };
+import type { Routine } from "../lib/routine";
 
 interface RoutineCardProps {
-  routine: Routine;  
+  routine: Routine;
 }
 
 export default function RoutineCard({ routine }: RoutineCardProps) {
@@ -15,8 +13,8 @@ export default function RoutineCard({ routine }: RoutineCardProps) {
       </div>
 
       <div className="space-y-5">
-        {routine.days.map((d) => (
-          <div key={d.day} className="rounded-lg bg-slate-50 p-4 border border-slate-200">
+        {routine.days.map((d, dayIdx) => (
+          <div key={`${dayIdx}-${d.day}`} className="rounded-lg bg-slate-50 p-4 border border-slate-200">
             <h4 className="font-medium text-slate-800 mb-2">{d.day}</h4>
             <ul className="space-y-2">
               {d.exercises.map((ex, idx) => (
@@ -32,5 +30,3 @@ export default function RoutineCard({ routine }: RoutineCardProps) {
     </div>
   );
 }
-
-

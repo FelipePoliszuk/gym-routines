@@ -1,24 +1,21 @@
 import { useState } from "react";
-
-export type Experience = "beginner" | "intermediate" | "advanced";
-export type Goal = "strength" | "hypertrophy" | "endurance";
-export type Genre = "male" | "female" | "other";
-
-export interface FormData {
-  age: number;
-  weight: number;
-  experience: Experience;
-  goal: Goal;
-  genre: Genre;
-  daysPerWeek: number;
-  observations: string;
-}
+import {
+  LIMITS,
+  type Experience,
+  type Genre,
+  type Goal,
+  type RoutineRequest,
+} from "../lib/routine";
 
 interface FormProps {
-  onSubmit: (data: FormData) => void;
+  onSubmit: (request: RoutineRequest) => void;
+  isSubmitting?: boolean;
 }
 
-export default function Form({ onSubmit }: FormProps) {
+const isInRange = (value: number, { min, max }: { min: number; max: number }) =>
+  Number.isFinite(value) && value >= min && value <= max;
+
+export default function Form({ onSubmit, isSubmitting = false }: FormProps) {
   const [age, setAge] = useState<string>("");
   const [weight, setWeight] = useState<string>("");
   const [experience, setExperience] = useState<Experience>("beginner");
@@ -27,23 +24,20 @@ export default function Form({ onSubmit }: FormProps) {
   const [daysPerWeek, setDaysPerWeek] = useState<string>("3");
   const [observations, setObservations] = useState<string>("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
+    // The inputs' min, max and step attributes already block invalid values.
     const ageNum = Number(age);
     const weightNum = Number(weight);
     const daysNum = Number(daysPerWeek);
 
     if (
-      !age ||
-      !weight ||
-      !daysPerWeek ||
-      Number.isNaN(ageNum) ||
-      Number.isNaN(weightNum) ||
-      Number.isNaN(daysNum) ||
-      ageNum <= 0 ||
-      weightNum <= 0 ||
-      daysNum <= 0 ||
-      daysNum > 7
+      !isInRange(ageNum, LIMITS.age) ||
+      !isInRange(weightNum, LIMITS.weight) ||
+      !Number.isInteger(daysNum) ||
+      !isInRange(daysNum, LIMITS.daysPerWeek)
     ) {
       return;
     }
@@ -55,7 +49,7 @@ export default function Form({ onSubmit }: FormProps) {
       goal,
       genre,
       daysPerWeek: daysNum,
-      observations,
+      observations: observations.trim(),
     });
   };
 
@@ -75,7 +69,9 @@ export default function Form({ onSubmit }: FormProps) {
           <input
             id="age"
             type="number"
-            min={1}
+            min={LIMITS.age.min}
+            max={LIMITS.age.max}
+            step={1}
             value={age}
             onChange={(e) => setAge(e.target.value)}
             className="rounded-lg border-slate-300 focus:border-indigo-500 focus:ring-indigo-500 px-3 py-2"
@@ -94,7 +90,9 @@ export default function Form({ onSubmit }: FormProps) {
           <input
             id="weight"
             type="number"
-            min={1}
+            min={LIMITS.weight.min}
+            max={LIMITS.weight.max}
+            step={0.1}
             value={weight}
             onChange={(e) => setWeight(e.target.value)}
             className="rounded-lg border-slate-300 focus:border-indigo-500 focus:ring-indigo-500 px-3 py-2"
@@ -170,8 +168,9 @@ export default function Form({ onSubmit }: FormProps) {
           <input
             id="daysPerWeek"
             type="number"
-            min={1}
-            max={7}
+            min={LIMITS.daysPerWeek.min}
+            max={LIMITS.daysPerWeek.max}
+            step={1}
             value={daysPerWeek}
             onChange={(e) => setDaysPerWeek(e.target.value)}
             className="rounded-lg border-slate-300 focus:border-indigo-500 focus:ring-indigo-500 px-3 py-2"
@@ -192,18 +191,24 @@ export default function Form({ onSubmit }: FormProps) {
           id="observations"
           value={observations}
           onChange={(e) => setObservations(e.target.value)}
+          maxLength={LIMITS.observationsMaxLength}
+          aria-describedby="observations-count"
           className="w-full rounded-lg border-slate-300 focus:border-indigo-500 focus:ring-indigo-500 px-3 py-2"
           placeholder="E.g.: I have a knee injury, back problems, etc."
           rows={4}
         />
+        <p id="observations-count" className="text-xs text-slate-500 text-right">
+          {observations.length}/{LIMITS.observationsMaxLength}
+        </p>
       </div>
 
       <div className="text-center mt-6 ">
         <button
           type="submit"
-          className="w-full md:w-auto px-5 py-2.5 rounded-lg bg-indigo-600 text-white font-medium hover:bg-indigo-700 transition"
+          disabled={isSubmitting}
+          className="w-full md:w-auto px-5 py-2.5 rounded-lg bg-indigo-600 text-white font-medium hover:bg-indigo-700 transition disabled:opacity-60 disabled:cursor-not-allowed"
         >
-          Generate routine
+          {isSubmitting ? "Generating..." : "Generate routine"}
         </button>
       </div>
     </form>
