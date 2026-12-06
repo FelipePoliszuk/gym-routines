@@ -23,7 +23,7 @@ export default function Hero({ imageSrc, children }: HeroProps) {
         className="absolute inset-0 -z-10 bg-neutral-950/75 lg:bg-transparent lg:bg-linear-to-r lg:from-neutral-950 lg:via-neutral-950/85 lg:to-neutral-950/40"
       />
 
-      <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 pt-24 pb-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] lg:gap-16 lg:pt-36 lg:pb-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 pt-24 pb-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] lg:gap-16 lg:pt-28 lg:pb-20">
         <div className="text-white">
           <p className="inline-flex rounded-full bg-white/10 px-3 py-1 text-sm font-medium text-indigo-200 ring-1 ring-white/15 ring-inset">
             AI workout planner

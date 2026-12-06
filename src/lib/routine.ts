@@ -16,6 +16,24 @@ export type Exercise = { name: string; sets: string; reps: string };
 export type RoutineDay = { day: string; exercises: Exercise[] };
 export type Routine = { title: string; description: string; days: RoutineDay[] };
 
+export const GENDER_LABELS: Record<Gender, string> = {
+  male: "Male",
+  female: "Female",
+  other: "Other",
+};
+
+export const EXPERIENCE_LABELS: Record<Experience, string> = {
+  beginner: "Beginner",
+  intermediate: "Intermediate",
+  advanced: "Advanced",
+};
+
+export const GOAL_LABELS: Record<Goal, string> = {
+  strength: "Strength",
+  hypertrophy: "Hypertrophy",
+  endurance: "Endurance",
+};
+
 // Same limits the API checks in api/_lib/routine.js.
 export const LIMITS = {
   age: { min: 1, max: 120 },
