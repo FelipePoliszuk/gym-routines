@@ -18,9 +18,9 @@ export default function RoutineCard({ routine }: RoutineCardProps) {
             <h4 className="font-medium text-slate-800 mb-2">{d.day}</h4>
             <ul className="space-y-2">
               {d.exercises.map((ex, idx) => (
-                <li key={idx} className="flex items-center justify-between bg-white rounded-lg px-3 py-2 border">
+                <li key={idx} className="flex items-center justify-between gap-3 bg-white rounded-lg px-3 py-2 border">
                   <span className="text-slate-800">{ex.name}</span>
-                  <span className="text-sm text-slate-600">{ex.sets} x {ex.reps}</span>
+                  <span className="shrink-0 whitespace-nowrap text-sm text-slate-600">{ex.sets} x {ex.reps}</span>
                 </li>
               ))}
             </ul>

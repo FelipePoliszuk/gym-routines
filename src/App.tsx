@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Form from "./components/Form";
 import RoutineCard from "./components/RoutineCard";
 import Header from "./components/Header";
@@ -11,7 +11,15 @@ function App() {
   const [routine, setRoutine] = useState<Routine | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const generatorRef = useRef<HTMLDivElement | null>(null);
+  const generatorRef = useRef<HTMLElement | null>(null);
+  const resultRef = useRef<HTMLDivElement | null>(null);
+
+  // Bring the new routine into view: it renders below the form.
+  useEffect(() => {
+    if (routine) {
+      resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [routine]);
 
   const handleGenerate = async (request: RoutineRequest) => {
     setIsLoading(true);
@@ -43,7 +51,11 @@ function App() {
       <Header />
       <Hero imageSrc={gymMan} onCtaClick={scrollToGenerator} />
 
-      <section ref={generatorRef} className="relative overflow-hidden">
+      <section
+        id="generator"
+        ref={generatorRef}
+        className="relative overflow-hidden scroll-mt-16"
+      >
         <div className="absolute inset-0">
           <img
             src={gymMan}
@@ -66,19 +78,18 @@ function App() {
           <Form onSubmit={handleGenerate} isSubmitting={isLoading} />
 
           {isLoading && (
-            <div className="text-center space-y-3 py-8">
+            <div role="status" className="text-center space-y-2 py-8">
               <div className="flex items-center justify-center gap-3">
-                <div className="w-6 h-6 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
+                <div
+                  aria-hidden="true"
+                  className="w-6 h-6 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin"
+                ></div>
                 <p className="text-lg font-medium text-slate-900 animate-pulse">
                   Generating your routine...
                 </p>
               </div>
               <p className="text-sm text-slate-600">
-                ⏱️ This process takes approximately{" "}
-                <span className="font-semibold">15 seconds</span>
-              </p>
-              <p className="text-xs text-slate-500 italic">
-                Please wait, the routine is being generated...
+                This usually takes a few seconds.
               </p>
             </div>
           )}
@@ -88,7 +99,7 @@ function App() {
             </p>
           )}
           {routine && !isLoading && (
-            <div className="pt-2">
+            <div ref={resultRef} className="pt-2 scroll-mt-20">
               <RoutineCard routine={routine} />
             </div>
           )}
