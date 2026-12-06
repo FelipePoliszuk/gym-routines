@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type Ref } from "react";
 import ChoiceGroup from "./ChoiceGroup";
 import { SpinnerIcon } from "./icons";
 import {
@@ -15,6 +15,7 @@ import {
 interface FormProps {
   onSubmit: (request: RoutineRequest) => void;
   isSubmitting?: boolean;
+  ref?: Ref<HTMLFormElement>;
 }
 
 const toOptions = <T extends string>(labels: Record<T, string>) =>
@@ -85,7 +86,7 @@ function NumberField({ id, label, unit, value, onChange, limits, step, placehold
   );
 }
 
-export default function Form({ onSubmit, isSubmitting = false }: FormProps) {
+export default function Form({ onSubmit, isSubmitting = false, ref }: FormProps) {
   const [age, setAge] = useState("");
   const [weight, setWeight] = useState("");
   const [gender, setGender] = useState<Gender>("male");
@@ -116,9 +117,10 @@ export default function Form({ onSubmit, isSubmitting = false }: FormProps) {
 
   return (
     <form
+      ref={ref}
       onSubmit={handleSubmit}
       aria-labelledby="form-title"
-      className="rounded-2xl bg-white p-5 shadow-2xl ring-1 ring-black/5 sm:p-8"
+      className="scroll-mt-4 rounded-2xl bg-white p-5 shadow-2xl ring-1 ring-black/5 sm:p-8"
     >
       <h2 id="form-title" className="text-xl font-semibold text-neutral-900">
         Create your routine

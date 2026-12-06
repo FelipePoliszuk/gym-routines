@@ -25,6 +25,7 @@ function App() {
   const [routine, setRoutine] = useState<Routine | null>(null);
   const [error, setError] = useState("");
   const resultsRef = useRef<HTMLElement | null>(null);
+  const formRef = useRef<HTMLFormElement | null>(null);
 
   // The results area is below the form: bring it into view as soon as a request starts.
   useEffect(() => {
@@ -45,12 +46,20 @@ function App() {
     }
   };
 
+  // Back to the form, with the previous answers still filled in.
+  const editAnswers = () => {
+    const form = formRef.current;
+    if (!form) return;
+    scrollToElement(form);
+    form.querySelector("input")?.focus({ preventScroll: true });
+  };
+
   return (
     <>
       <Header />
       <main>
         <Hero imageSrc={heroImage}>
-          <Form onSubmit={generate} isSubmitting={status === "loading"} />
+          <Form ref={formRef} onSubmit={generate} isSubmitting={status === "loading"} />
         </Hero>
 
         {status !== "idle" && request && (
@@ -64,7 +73,9 @@ function App() {
             {status === "error" && (
               <ErrorAlert message={error} onRetry={() => generate(request)} />
             )}
-            {status === "success" && routine && <RoutineCard routine={routine} />}
+            {status === "success" && routine && (
+              <RoutineCard routine={routine} request={request} onEdit={editAnswers} />
+            )}
           </section>
         )}
       </main>
