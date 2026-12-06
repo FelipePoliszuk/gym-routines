@@ -5,7 +5,6 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Hero from "./components/Hero";
 import { requestRoutine, type Routine, type RoutineRequest } from "./lib/routine";
-import "./App.css";
 import gymMan from "./assets/gym-man.jpg";
 
 function App() {
