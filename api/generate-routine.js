@@ -1,12 +1,6 @@
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import { DEFAULT_MODEL, generateRoutine, isQuotaError } from "./_lib/gemini.js";
 import { createRateLimiter } from "./_lib/rate-limit.js";
-import {
-  buildPrompt,
-  parseRoutine,
-  validateRoutineInput,
-} from "./_lib/routine.js";
-
-const MODEL_NAME = "gemini-2.5-flash";
+import { validateRoutineInput } from "./_lib/routine.js";
 
 // 15 requests per IP every 15 minutes.
 const isRateLimited = createRateLimiter({
@@ -59,12 +53,10 @@ export default async function handler(req, res) {
   }
 
   try {
-    const model = new GoogleGenerativeAI(apiKey).getGenerativeModel({
-      model: MODEL_NAME,
-      generationConfig: { responseMimeType: "application/json" },
+    const routine = await generateRoutine(input.value, {
+      apiKey,
+      model: process.env.GEMINI_MODEL?.trim() || DEFAULT_MODEL,
     });
-    const result = await model.generateContent(buildPrompt(input.value));
-    const routine = parseRoutine(result.response.text());
 
     if (!routine) {
       console.error("The AI response does not match the routine format.");
@@ -76,6 +68,11 @@ export default async function handler(req, res) {
     return res.status(200).json(routine);
   } catch (error) {
     console.error("Error generating routine:", error);
+    if (isQuotaError(error)) {
+      return res.status(503).json({
+        error: "The AI service is busy right now. Please try again in a minute.",
+      });
+    }
     return res.status(502).json({
       error: "There was a problem generating the routine. Please try again.",
     });

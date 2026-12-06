@@ -23,7 +23,7 @@ function vercelApiDev(): Plugin {
       // Only VITE_* variables reach the browser. These stay in this Node
       // process, where the API function reads them.
       const env = loadEnv(config.mode, config.root, "");
-      for (const key of ["GOOGLE_API_KEY"]) {
+      for (const key of ["GOOGLE_API_KEY", "GEMINI_MODEL"]) {
         if (env[key]) process.env[key] = env[key];
       }
     },

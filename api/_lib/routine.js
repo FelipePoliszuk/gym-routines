@@ -28,21 +28,6 @@ export const EXPERIENCE_LEVELS = ["beginner", "intermediate", "advanced"];
 export const GOALS = ["strength", "hypertrophy", "endurance"];
 export const GENRES = ["male", "female", "other"];
 
-const EXAMPLE_ROUTINE = {
-  title: "A descriptive title for the routine",
-  description:
-    "A summary of the person's profile and goal (mention adaptations if there are observations)",
-  days: [
-    {
-      day: "Day 1 - Focus on Chest and Triceps",
-      exercises: [
-        { name: "Flat bench press", sets: "4", reps: "8-12" },
-        { name: "Parallel bar dips", sets: "3", reps: "To failure" },
-      ],
-    },
-  ],
-};
-
 const isObject = (value) =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
@@ -121,6 +106,8 @@ export function validateRoutineInput(body) {
 }
 
 /**
+ * Builds the prompt. The response format is set by the schema in gemini.js.
+ *
  * @param {RoutineInput} input
  * @returns {string}
  */
@@ -155,12 +142,6 @@ export function buildPrompt(input) {
       "- Say in the description that the routine was adapted to the observations."
     );
   }
-
-  lines.push(
-    "",
-    "Respond only with a valid JSON object, with no extra text, following this structure:",
-    JSON.stringify(EXAMPLE_ROUTINE, null, 2)
-  );
 
   return lines.join("\n");
 }
@@ -220,21 +201,15 @@ export function normalizeRoutine(data) {
 }
 
 /**
- * Parses the text the model returned. Falls back to the first {...} block in
- * case the model wrapped the JSON in extra text.
+ * Parses the JSON text the model returned.
  *
  * @param {string} text
  * @returns {Routine | null}
  */
 export function parseRoutine(text) {
-  const candidates = [text, text.match(/\{[\s\S]*\}/)?.[0]];
-  for (const candidate of candidates) {
-    if (!candidate) continue;
-    try {
-      return normalizeRoutine(JSON.parse(candidate));
-    } catch {
-      // Try the next candidate.
-    }
+  try {
+    return normalizeRoutine(JSON.parse(text));
+  } catch {
+    return null;
   }
-  return null;
 }
