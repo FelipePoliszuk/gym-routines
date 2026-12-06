@@ -1,7 +1,8 @@
 import { ApiError, GoogleGenAI, Type } from "@google/genai";
 import { buildPrompt, parseRoutine } from "./routine.js";
 
-export const DEFAULT_MODEL = "gemini-2.5-flash";
+// Google no longer offers gemini-2.5-flash to new API keys and suggests this one.
+export const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 
 /**
  * Response schema for Gemini's structured output: the model has to return

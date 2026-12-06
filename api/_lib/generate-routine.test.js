@@ -3,7 +3,7 @@
 import { ApiError } from "@google/genai";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import handler from "../generate-routine.js";
-import { generateRoutine } from "./gemini.js";
+import { DEFAULT_MODEL, generateRoutine } from "./gemini.js";
 
 vi.mock("./gemini.js", async (importOriginal) => ({
   ...(await importOriginal()),
@@ -87,7 +87,7 @@ describe("POST /api/generate-routine", () => {
     expect(res.body).toEqual(routine);
     expect(generateRoutine).toHaveBeenCalledWith(
       { ...validBody, observations: "" },
-      { apiKey: "test-key", model: "gemini-2.5-flash" }
+      { apiKey: "test-key", model: DEFAULT_MODEL }
     );
   });
 

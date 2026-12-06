@@ -41,7 +41,7 @@ npm run preview   # servir dist/ para revisar el build (sin la API)
 | Variable | Uso |
 |---|---|
 | `GOOGLE_API_KEY` | Clave de la API de Gemini. Obligatoria. |
-| `GEMINI_MODEL` | Modelo de Gemini. Opcional, por defecto `gemini-2.5-flash`. |
+| `GEMINI_MODEL` | Modelo de Gemini. Opcional, por defecto `gemini-3.5-flash-lite`. |
 
 En local se leen de `.env`, que git ignora. En Vercel se cargan en las variables de entorno del proyecto.
 
