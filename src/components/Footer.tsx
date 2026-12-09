@@ -1,7 +1,7 @@
 import { GitHubIcon } from "./icons";
 
 const linkClass =
-  "rounded-sm font-medium text-neutral-700 underline-offset-4 transition hover:text-indigo-600 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600";
+  "rounded-sm font-medium text-neutral-700 underline-offset-4 decoration-brand decoration-2 transition hover:text-neutral-950 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900";
 
 export default function Footer() {
   return (

@@ -25,7 +25,7 @@ export default function Hero({ imageSrc, children }: HeroProps) {
 
       <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 pt-24 pb-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] lg:gap-16 lg:pt-28 lg:pb-20">
         <div className="text-white">
-          <p className="inline-flex rounded-full bg-white/10 px-3 py-1 text-sm font-medium text-indigo-200 ring-1 ring-white/15 ring-inset">
+          <p className="inline-flex rounded-full bg-white/10 px-3 py-1 text-sm font-medium text-brand ring-1 ring-white/15 ring-inset">
             AI workout planner
           </p>
           <h1 className="mt-5 text-4xl font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl">
@@ -38,7 +38,7 @@ export default function Hero({ imageSrc, children }: HeroProps) {
           <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-neutral-200 sm:mt-8">
             {HIGHLIGHTS.map((text) => (
               <li key={text} className="flex items-center gap-2">
-                <CheckCircleIcon className="size-5 text-indigo-400" />
+                <CheckCircleIcon className="size-5 text-brand" />
                 {text}
               </li>
             ))}

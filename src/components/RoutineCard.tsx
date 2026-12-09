@@ -32,7 +32,7 @@ const COPY_MESSAGES: Record<CopyState, string> = {
 };
 
 const actionClass =
-  "inline-flex h-10 grow items-center justify-center gap-2 rounded-lg bg-white px-3.5 text-sm font-semibold text-neutral-800 shadow-xs ring-1 ring-neutral-300 transition ring-inset hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 sm:grow-0";
+  "inline-flex h-10 grow items-center justify-center gap-2 rounded-lg bg-white px-3.5 text-sm font-semibold text-neutral-800 shadow-xs ring-1 ring-neutral-300 transition ring-inset hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 sm:grow-0";
 
 export default function RoutineCard({ routine, request, onEdit }: RoutineCardProps) {
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -64,7 +64,7 @@ export default function RoutineCard({ routine, request, onEdit }: RoutineCardPro
       className="grid gap-x-6 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-neutral-200 sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto] print:p-0 print:shadow-none print:ring-0"
     >
       <div>
-        <p className="text-sm font-semibold text-indigo-600">Your routine</p>
+        <p className="text-sm font-semibold text-neutral-500">Your routine</p>
         <h2
           ref={headingRef}
           id="routine-title"
@@ -125,11 +125,11 @@ export default function RoutineCard({ routine, request, onEdit }: RoutineCardPro
           return (
             <li key={dayIndex} className="rounded-xl border border-neutral-200 p-5 break-inside-avoid">
               <h3>
-                <span className="block text-xs font-semibold tracking-wide text-indigo-600 uppercase">
+                <span className="inline-block rounded-md bg-brand px-2 py-0.5 text-xs font-semibold tracking-wide text-neutral-950 uppercase">
                   {label}
                 </span>{" "}
                 {focus && (
-                  <span className="mt-1 block font-semibold text-neutral-900">{focus}</span>
+                  <span className="mt-2 block font-semibold text-neutral-900">{focus}</span>
                 )}
               </h3>
               <ol className="mt-3 divide-y divide-neutral-100">
@@ -144,7 +144,7 @@ export default function RoutineCard({ routine, request, onEdit }: RoutineCardPro
                     <span className="min-w-0 flex-1 pt-0.5 text-sm text-neutral-800">
                       {exercise.name}
                     </span>
-                    <span className="mt-0.5 shrink-0 rounded-md bg-indigo-50 px-2 py-0.5 text-xs font-semibold whitespace-nowrap text-indigo-700 tabular-nums">
+                    <span className="mt-0.5 shrink-0 rounded-md bg-brand/25 px-2 py-0.5 text-xs font-semibold whitespace-nowrap text-neutral-900 tabular-nums">
                       <span aria-hidden="true">
                         {exercise.sets} × {exercise.reps}
                       </span>

@@ -3,6 +3,11 @@
 @theme {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji";
+
+  /* Accent yellow, the same as the portfolio. Text on it is always dark, and
+     on white it is only used as a fill, never as a text color. */
+  --color-brand: #ffd500;
+  --color-brand-hover: #f0c800;
 }
 
 @layer base {

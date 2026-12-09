@@ -42,7 +42,7 @@ const GOAL_HINTS: Record<Goal, string> = {
 };
 
 const fieldClass =
-  "block w-full rounded-lg border border-neutral-300 bg-white text-neutral-900 shadow-xs transition placeholder:text-neutral-400 hover:border-neutral-400 focus:border-indigo-600 focus:ring-3 focus:ring-indigo-600/20 focus:outline-none disabled:cursor-not-allowed disabled:bg-neutral-100 disabled:text-neutral-500";
+  "block w-full rounded-lg border border-neutral-300 bg-white text-neutral-900 shadow-xs transition placeholder:text-neutral-400 hover:border-neutral-400 focus:border-neutral-900 focus:ring-3 focus:ring-brand/50 focus:outline-none disabled:cursor-not-allowed disabled:bg-neutral-100 disabled:text-neutral-500";
 
 const isInRange = (value: number, { min, max }: { min: number; max: number }) =>
   Number.isFinite(value) && value >= min && value <= max;
@@ -211,7 +211,7 @@ export default function Form({ onSubmit, isSubmitting = false, ref }: FormProps)
       <button
         type="submit"
         disabled={isSubmitting}
-        className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 font-semibold text-white shadow-sm transition hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:bg-indigo-400"
+        className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand font-semibold text-neutral-950 shadow-sm transition hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 disabled:cursor-not-allowed disabled:bg-brand/60"
       >
         {isSubmitting ? (
           <>

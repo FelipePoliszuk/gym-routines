@@ -72,6 +72,7 @@ GitHub Actions corre lint, tests y build en cada push a `main` y en cada pull re
 - El límite es de 15 pedidos cada 15 minutos por IP y se guarda en memoria. En Vercel cada instancia lleva su propia cuenta, así que frena el abuso pero no es un límite global exacto.
 - La API no manda encabezados CORS: desde el navegador solo la puede usar la propia app.
 - La tipografía Inter se sirve desde el propio sitio con `@fontsource-variable/inter`, sin pedidos a Google Fonts.
+- El amarillo de acento (`#ffd500`, el mismo del portafolio) se define una sola vez, como color `brand`, en `src/index.css`.
 - Las etiquetas Open Graph de `index.html` apuntan a la URL de producción. Si cambia el dominio, hay que actualizarlas.
 
 ## Autor

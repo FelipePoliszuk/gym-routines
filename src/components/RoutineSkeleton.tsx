@@ -12,7 +12,7 @@ export default function RoutineSkeleton({ days }: RoutineSkeletonProps) {
   return (
     <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-neutral-200 sm:p-8">
       <p role="status" className="flex items-center gap-3 text-sm font-medium text-neutral-700">
-        <SpinnerIcon className="size-5 shrink-0 animate-spin text-indigo-600" />
+        <SpinnerIcon strokeWidth={2.5} className="size-5 shrink-0 animate-spin text-brand" />
         Generating your routine. This usually takes a few seconds.
       </p>
 

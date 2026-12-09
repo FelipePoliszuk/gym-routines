@@ -38,7 +38,7 @@ export default function ChoiceGroup<T extends string | number>({
               onChange={() => onChange(option.value)}
               className="peer sr-only"
             />
-            <span className="flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-neutral-300 bg-white px-1.5 py-2 text-center text-sm leading-tight font-medium text-neutral-700 transition select-none hover:border-neutral-400 hover:bg-neutral-50 peer-checked:border-indigo-600 peer-checked:bg-indigo-600 peer-checked:text-white peer-focus-visible:ring-3 peer-focus-visible:ring-indigo-600/30 peer-disabled:cursor-not-allowed peer-disabled:opacity-60">
+            <span className="flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-neutral-300 bg-white px-1.5 py-2 text-center text-sm leading-tight font-medium text-neutral-700 transition select-none hover:border-neutral-400 hover:bg-neutral-50 peer-checked:border-neutral-950 peer-checked:bg-brand peer-checked:text-neutral-950 peer-checked:hover:border-neutral-950 peer-checked:hover:bg-brand-hover peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-neutral-900 peer-disabled:cursor-not-allowed peer-disabled:opacity-60">
               {option.label}
             </span>
           </label>
