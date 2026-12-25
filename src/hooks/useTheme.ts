@@ -24,6 +24,8 @@ export function useTheme() {
     const followSystem = () => {
       if (!isTheme(readPreference(STORAGE_KEY))) setTheme(system.matches ? "dark" : "light");
     };
+    // The system may have changed while this script was loading.
+    followSystem();
     system.addEventListener("change", followSystem);
     return () => system.removeEventListener("change", followSystem);
   }, []);

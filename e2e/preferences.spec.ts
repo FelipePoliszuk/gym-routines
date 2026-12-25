@@ -72,6 +72,24 @@ test("follows the theme of the system until the user chooses one", async ({ page
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 });
 
+test("notices a theme change while the app is still loading", async ({ page }) => {
+  let load = () => {};
+  const isReady = new Promise<void>((resolve) => (load = resolve));
+  await page.route("**/assets/*.js", async (route) => {
+    await isReady;
+    await route.continue();
+  });
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/", { waitUntil: "commit" });
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+
+  await page.emulateMedia({ colorScheme: "light" });
+  load();
+
+  await expect(heading(page, "Create your routine")).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+});
+
 test("prints only the routine, on white, also from the dark theme", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
   await mockApi(page, { body: ROUTINE });
