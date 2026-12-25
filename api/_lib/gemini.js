@@ -4,21 +4,39 @@ import { buildPrompt, parseRoutine } from "./routine.js";
 // Google no longer offers gemini-2.5-flash to new API keys and suggests this one.
 export const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 
+// Examples for the schema, in the language of the routine so that they do not
+// pull the answer towards another one.
+const EXAMPLES = {
+  en: {
+    exercise: "Flat bench press",
+    toFailure: "To failure",
+    day: "Day 1 - Chest and Triceps",
+  },
+  es: {
+    exercise: "Press de banca plano",
+    toFailure: "Al fallo",
+    day: "Día 1 - Pecho y Tríceps",
+  },
+};
+
 /**
  * Response schema for Gemini's structured output: the model has to return
  * JSON with this shape and exactly `daysPerWeek` days.
  *
  * @param {number} daysPerWeek
+ * @param {"en" | "es"} language
  */
-export function routineSchema(daysPerWeek) {
+export function routineSchema(daysPerWeek, language) {
+  const examples = EXAMPLES[language];
+
   const exercise = {
     type: Type.OBJECT,
     properties: {
-      name: { type: Type.STRING, description: "Exercise name, e.g. Flat bench press" },
+      name: { type: Type.STRING, description: `Exercise name, e.g. "${examples.exercise}"` },
       sets: { type: Type.STRING, description: 'Number of sets, e.g. "4"' },
       reps: {
         type: Type.STRING,
-        description: 'Repetitions per set, e.g. "8-12" or "To failure"',
+        description: `Repetitions per set, e.g. "8-12" or "${examples.toFailure}"`,
       },
     },
     required: ["name", "sets", "reps"],
@@ -30,7 +48,7 @@ export function routineSchema(daysPerWeek) {
     properties: {
       day: {
         type: Type.STRING,
-        description: 'Day number and focus, e.g. "Day 1 - Chest and Triceps"',
+        description: `Day number and focus, e.g. "${examples.day}"`,
       },
       exercises: { type: Type.ARRAY, items: exercise, minItems: "1" },
     },
@@ -75,7 +93,7 @@ export async function generateRoutine(input, { apiKey, model = DEFAULT_MODEL, cl
     contents: buildPrompt(input),
     config: {
       responseMimeType: "application/json",
-      responseSchema: routineSchema(input.daysPerWeek),
+      responseSchema: routineSchema(input.daysPerWeek, input.language),
     },
   });
   return parseRoutine(response.text ?? "");

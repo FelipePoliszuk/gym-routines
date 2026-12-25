@@ -86,8 +86,19 @@ describe("POST /api/generate-routine", () => {
     expect(res.statusCode).toBe(200);
     expect(res.body).toEqual(routine);
     expect(generateRoutine).toHaveBeenCalledWith(
-      { ...validBody, observations: "" },
+      { ...validBody, observations: "", language: "en" },
       { apiKey: "test-key", model: DEFAULT_MODEL }
+    );
+  });
+
+  it("asks for the routine in the requested language", async () => {
+    vi.mocked(generateRoutine).mockResolvedValue(routine);
+
+    await callHandler({ body: { ...validBody, language: "es" } });
+
+    expect(generateRoutine).toHaveBeenCalledWith(
+      expect.objectContaining({ language: "es" }),
+      expect.anything()
     );
   });
 

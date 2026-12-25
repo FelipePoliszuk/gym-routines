@@ -1,3 +1,5 @@
+import { MESSAGES, type Language, type Messages } from "./messages";
+
 export type Experience = "beginner" | "intermediate" | "advanced";
 export type Goal = "strength" | "hypertrophy" | "endurance";
 export type Gender = "male" | "female" | "other";
@@ -10,29 +12,13 @@ export interface RoutineRequest {
   gender: Gender;
   daysPerWeek: number;
   observations: string;
+  /** The language Gemini writes the routine in. */
+  language: Language;
 }
 
 export type Exercise = { name: string; sets: string; reps: string };
 export type RoutineDay = { day: string; exercises: Exercise[] };
 export type Routine = { title: string; description: string; days: RoutineDay[] };
-
-export const GENDER_LABELS: Record<Gender, string> = {
-  male: "Male",
-  female: "Female",
-  other: "Other",
-};
-
-export const EXPERIENCE_LABELS: Record<Experience, string> = {
-  beginner: "Beginner",
-  intermediate: "Intermediate",
-  advanced: "Advanced",
-};
-
-export const GOAL_LABELS: Record<Goal, string> = {
-  strength: "Strength",
-  hypertrophy: "Hypertrophy",
-  endurance: "Endurance",
-};
 
 // Same limits the API checks in api/_lib/routine.js.
 export const LIMITS = {
@@ -42,29 +28,33 @@ export const LIMITS = {
   observationsMaxLength: 500,
 } as const;
 
-const DAY_TITLE = /^\s*day\s*(\d+)\s*(?:[-–—:|]\s*(.*))?$/i;
+const DAY_TITLE = /^\s*(?:day|d[ií]a)\s*(\d+)\s*(?:[-–—:|]\s*(.*))?$/i;
 
 /**
  * Splits a day title such as "Day 1 - Chest and Triceps" into its label
  * ("Day 1") and its focus ("Chest and Triceps"). A title that does not start
  * with "Day N" is kept whole as the focus, labeled by its position.
  */
-export function splitDayLabel(day: string, index: number): { label: string; focus: string } {
+export function splitDayLabel(
+  day: string,
+  index: number,
+  language: Language
+): { label: string; focus: string } {
   const match = DAY_TITLE.exec(day);
-  if (!match) return { label: `Day ${index + 1}`, focus: day.trim() };
-  return { label: `Day ${match[1]}`, focus: (match[2] ?? "").trim() };
+  const number = match ? Number(match[1]) : index + 1;
+  const focus = match ? (match[2] ?? "") : day;
+  return { label: MESSAGES[language].routine.day(number), focus: focus.trim() };
 }
 
 /** Short labels that describe a request, such as "34 years" or "3 days a week". */
-export function summarizeRequest(request: RoutineRequest): string[] {
-  const { age, weight, daysPerWeek } = request;
+export function summarizeRequest(request: RoutineRequest, t: Messages): string[] {
   return [
-    `${age} ${age === 1 ? "year" : "years"}`,
-    `${weight} kg`,
-    GENDER_LABELS[request.gender],
-    EXPERIENCE_LABELS[request.experience],
-    GOAL_LABELS[request.goal],
-    `${daysPerWeek} ${daysPerWeek === 1 ? "day" : "days"} a week`,
+    t.years(request.age),
+    `${request.weight} kg`,
+    t.genders[request.gender],
+    t.experiences[request.experience],
+    t.goals[request.goal],
+    t.daysAWeek(request.daysPerWeek),
   ];
 }
 
@@ -74,9 +64,10 @@ const NUMBER_OR_RANGE = /^\d+(?:\s*[-–]\s*\d+)?$/;
  * Sets and reps in words, such as "3 sets, 8-12 reps", for screen readers.
  * Reps that are not a number or a range ("45 seconds", "To failure") stay as written.
  */
-export function describeSetsAndReps({ sets, reps }: Exercise): string {
-  const setsText = NUMBER_OR_RANGE.test(sets) ? `${sets} ${sets === "1" ? "set" : "sets"}` : sets;
-  const repsText = NUMBER_OR_RANGE.test(reps) ? `${reps} ${reps === "1" ? "rep" : "reps"}` : reps;
+export function describeSetsAndReps({ sets, reps }: Exercise, language: Language): string {
+  const t = MESSAGES[language].routine;
+  const setsText = NUMBER_OR_RANGE.test(sets) ? t.sets(sets) : sets;
+  const repsText = NUMBER_OR_RANGE.test(reps) ? t.reps(reps) : reps;
   return `${setsText}, ${repsText}`;
 }
 
@@ -92,8 +83,6 @@ export function routineToText(routine: Routine): string {
   );
   return [routine.title, routine.description, ...days].join("\n\n");
 }
-
-const GENERIC_ERROR = "Could not generate the routine. Please try again later.";
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
@@ -118,10 +107,22 @@ export const isRoutine = (value: unknown): value is Routine =>
   value.days.length > 0 &&
   value.days.every(isRoutineDay);
 
-/**
- * Asks the API for a routine. Throws an Error with a message that can be
- * shown to the user.
- */
+export type RoutineErrorCode = "network" | "rateLimit" | "busy" | "format" | "unknown";
+
+/** Why there is no routine. The interface turns the code into a message. */
+export class RoutineError extends Error {
+  readonly code: RoutineErrorCode;
+
+  constructor(code: RoutineErrorCode) {
+    super(`Could not get the routine: ${code}`);
+    this.name = "RoutineError";
+    this.code = code;
+  }
+}
+
+const ERROR_CODES: Record<number, RoutineErrorCode> = { 429: "rateLimit", 503: "busy" };
+
+/** Asks the API for a routine. Throws a RoutineError when there is none. */
 export async function requestRoutine(request: RoutineRequest): Promise<Routine> {
   let response: Response;
   try {
@@ -131,20 +132,12 @@ export async function requestRoutine(request: RoutineRequest): Promise<Routine> 
       body: JSON.stringify(request),
     });
   } catch {
-    throw new Error("Could not reach the server. Check your connection and try again.");
+    throw new RoutineError("network");
   }
+
+  if (!response.ok) throw new RoutineError(ERROR_CODES[response.status] ?? "unknown");
 
   const body: unknown = await response.json().catch(() => null);
-
-  if (!response.ok) {
-    const message =
-      isRecord(body) && typeof body.error === "string" ? body.error : GENERIC_ERROR;
-    throw new Error(message);
-  }
-
-  if (!isRoutine(body)) {
-    throw new Error("The routine came back in an unexpected format. Please try again.");
-  }
-
+  if (!isRoutine(body)) throw new RoutineError("format");
   return body;
 }

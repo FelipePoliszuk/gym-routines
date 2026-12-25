@@ -14,6 +14,7 @@ const validInput = {
   gender: "male",
   daysPerWeek: 3,
   observations: "",
+  language: "en",
 };
 
 const routine = {
@@ -51,6 +52,19 @@ describe("validateRoutineInput", () => {
     ).toMatchObject({ ok: true, value: { observations: "" } });
   });
 
+  it("writes the routine in English unless the body asks for Spanish", () => {
+    const withoutLanguage = { ...validInput };
+    delete withoutLanguage.language;
+
+    expect(validateRoutineInput(withoutLanguage)).toMatchObject({
+      ok: true,
+      value: { language: "en" },
+    });
+    expect(
+      validateRoutineInput({ ...validInput, language: "es" })
+    ).toMatchObject({ ok: true, value: { language: "es" } });
+  });
+
   it.each([
     ["a missing body", undefined],
     ["an array", []],
@@ -71,6 +85,8 @@ describe("validateRoutineInput", () => {
     ["experience", { experience: "expert" }],
     ["goal", { goal: "cardio" }],
     ["gender", { gender: "unknown" }],
+    ["language", { language: "fr" }],
+    ["language", { language: "toString" }],
     ["observations", { observations: 123 }],
     [
       "observations",
@@ -91,6 +107,11 @@ describe("buildPrompt", () => {
     expect(prompt).toContain("Age: 30 years");
     expect(prompt).toContain("Weight: 75.5 kg");
     expect(prompt).toContain("exactly 4 training days");
+  });
+
+  it("asks for the language of the routine", () => {
+    expect(buildPrompt(validInput)).toContain("in English");
+    expect(buildPrompt({ ...validInput, language: "es" })).toContain("in Spanish");
   });
 
   it("adds the observations between delimiters only when there are some", () => {

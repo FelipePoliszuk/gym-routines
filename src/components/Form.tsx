@@ -1,10 +1,8 @@
 import { useState, type Ref } from "react";
 import ChoiceGroup from "./ChoiceGroup";
 import { SpinnerIcon } from "./icons";
+import { useLanguage } from "../hooks/useLanguage";
 import {
-  EXPERIENCE_LABELS,
-  GENDER_LABELS,
-  GOAL_LABELS,
   LIMITS,
   type Experience,
   type Gender,
@@ -21,25 +19,10 @@ interface FormProps {
 const toOptions = <T extends string>(labels: Record<T, string>) =>
   (Object.keys(labels) as T[]).map((value) => ({ value, label: labels[value] }));
 
-const GENDER_OPTIONS = toOptions(GENDER_LABELS);
-const EXPERIENCE_OPTIONS = toOptions(EXPERIENCE_LABELS);
-const GOAL_OPTIONS = toOptions(GOAL_LABELS);
 const DAY_OPTIONS = Array.from({ length: LIMITS.daysPerWeek.max }, (_, i) => ({
   value: i + 1,
   label: String(i + 1),
 }));
-
-const EXPERIENCE_HINTS: Record<Experience, string> = {
-  beginner: "New to the gym or training for less than a year.",
-  intermediate: "Training regularly for one to three years.",
-  advanced: "More than three years of consistent training.",
-};
-
-const GOAL_HINTS: Record<Goal, string> = {
-  strength: "Lift heavier, with lower reps and longer rests.",
-  hypertrophy: "Build muscle, with moderate reps and more volume.",
-  endurance: "Last longer, with higher reps and short rests.",
-};
 
 const fieldClass =
   "block w-full rounded-lg border border-line-strong bg-field text-ink shadow-xs transition placeholder:text-muted hover:border-neutral-400 focus:border-outline focus:ring-3 focus:ring-brand/50 focus:outline-none disabled:cursor-not-allowed disabled:bg-subtle disabled:text-muted";
@@ -87,6 +70,7 @@ function NumberField({ id, label, unit, value, onChange, limits, step, placehold
 }
 
 export default function Form({ onSubmit, isSubmitting = false, ref }: FormProps) {
+  const { language, t } = useLanguage();
   const [age, setAge] = useState("");
   const [weight, setWeight] = useState("");
   const [gender, setGender] = useState<Gender>("male");
@@ -112,6 +96,7 @@ export default function Form({ onSubmit, isSubmitting = false, ref }: FormProps)
       gender,
       daysPerWeek,
       observations: observations.trim(),
+      language,
     });
   };
 
@@ -123,62 +108,62 @@ export default function Form({ onSubmit, isSubmitting = false, ref }: FormProps)
       className="scroll-mt-4 rounded-2xl bg-surface p-5 shadow-2xl ring-1 ring-line sm:p-8"
     >
       <h2 id="form-title" className="text-xl font-semibold text-ink">
-        Create your routine
+        {t.form.title}
       </h2>
-      <p className="mt-1 text-sm text-muted">It takes less than a minute.</p>
+      <p className="mt-1 text-sm text-muted">{t.form.subtitle}</p>
 
       <fieldset disabled={isSubmitting} className="mt-6 space-y-5">
         <div className="grid grid-cols-2 gap-4">
           <NumberField
             id="age"
-            label="Age"
-            unit="years"
+            label={t.form.age}
+            unit={t.form.ageUnit}
             value={age}
             onChange={setAge}
             limits={LIMITS.age}
             step={1}
-            placeholder="e.g. 28"
+            placeholder={t.form.agePlaceholder}
           />
           <NumberField
             id="weight"
-            label="Weight"
+            label={t.form.weight}
             unit="kg"
             value={weight}
             onChange={setWeight}
             limits={LIMITS.weight}
             step={0.1}
-            placeholder="e.g. 70"
+            placeholder={t.form.weightPlaceholder}
           />
         </div>
 
         <ChoiceGroup
-          legend="Gender"
+          legend={t.form.gender}
           name="gender"
-          options={GENDER_OPTIONS}
+          options={toOptions(t.genders)}
           value={gender}
           onChange={setGender}
           columnsClassName="grid-cols-3"
         />
         <ChoiceGroup
-          legend="Experience"
+          legend={t.form.experience}
           name="experience"
-          options={EXPERIENCE_OPTIONS}
+          options={toOptions(t.experiences)}
           value={experience}
           onChange={setExperience}
           columnsClassName="grid-cols-3"
-          hint={EXPERIENCE_HINTS[experience]}
+          hint={t.experienceHints[experience]}
         />
         <ChoiceGroup
-          legend="Goal"
+          legend={t.form.goal}
           name="goal"
-          options={GOAL_OPTIONS}
+          options={toOptions(t.goals)}
           value={goal}
           onChange={setGoal}
           columnsClassName="grid-cols-3"
-          hint={GOAL_HINTS[goal]}
+          hint={t.goalHints[goal]}
         />
         <ChoiceGroup
-          legend="Days per week"
+          legend={t.form.daysPerWeek}
           name="daysPerWeek"
           options={DAY_OPTIONS}
           value={daysPerWeek}
@@ -189,7 +174,8 @@ export default function Form({ onSubmit, isSubmitting = false, ref }: FormProps)
         <div>
           <div className="flex items-baseline justify-between gap-4">
             <label htmlFor="observations" className="text-sm font-medium text-ink">
-              Injuries or notes <span className="font-normal text-muted">(optional)</span>
+              {t.form.notes}{" "}
+              <span className="font-normal text-muted">{t.form.optional}</span>
             </label>
             <span id="observations-count" className="text-xs text-muted tabular-nums">
               {observations.length}/{LIMITS.observationsMaxLength}
@@ -202,7 +188,7 @@ export default function Form({ onSubmit, isSubmitting = false, ref }: FormProps)
             maxLength={LIMITS.observationsMaxLength}
             aria-describedby="observations-count"
             rows={3}
-            placeholder="E.g. knee injury, lower back pain, only dumbbells at home"
+            placeholder={t.form.notesPlaceholder}
             className={`${fieldClass} mt-2 resize-y px-3 py-2.5`}
           />
         </div>
@@ -216,10 +202,10 @@ export default function Form({ onSubmit, isSubmitting = false, ref }: FormProps)
         {isSubmitting ? (
           <>
             <SpinnerIcon className="size-5 animate-spin" />
-            Generating...
+            {t.form.submitting}
           </>
         ) : (
-          "Generate my routine"
+          t.form.submit
         )}
       </button>
     </form>

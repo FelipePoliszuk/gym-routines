@@ -6,12 +6,17 @@ import Header from "./components/Header";
 import Hero from "./components/Hero";
 import RoutineCard from "./components/RoutineCard";
 import RoutineSkeleton from "./components/RoutineSkeleton";
-import { requestRoutine, type Routine, type RoutineRequest } from "./lib/routine";
+import { useLanguage } from "./hooks/useLanguage";
+import {
+  RoutineError,
+  requestRoutine,
+  type Routine,
+  type RoutineErrorCode,
+  type RoutineRequest,
+} from "./lib/routine";
 import heroImage from "./assets/gym-hero.webp";
 
 type Status = "idle" | "loading" | "error" | "success";
-
-const GENERIC_ERROR = "Could not generate the routine. Please try again later.";
 
 /** Scrolls smoothly, unless the user asked the system to reduce motion. */
 function scrollToElement(element: HTMLElement | null) {
@@ -20,10 +25,11 @@ function scrollToElement(element: HTMLElement | null) {
 }
 
 function App() {
+  const { t } = useLanguage();
   const [status, setStatus] = useState<Status>("idle");
   const [request, setRequest] = useState<RoutineRequest | null>(null);
   const [routine, setRoutine] = useState<Routine | null>(null);
-  const [error, setError] = useState("");
+  const [error, setError] = useState<RoutineErrorCode>("unknown");
   const resultsRef = useRef<HTMLElement | null>(null);
   const formRef = useRef<HTMLFormElement | null>(null);
 
@@ -41,7 +47,7 @@ function App() {
       setRoutine(await requestRoutine(next));
       setStatus("success");
     } catch (err) {
-      setError(err instanceof Error ? err.message : GENERIC_ERROR);
+      setError(err instanceof RoutineError ? err.code : "unknown");
       setStatus("error");
     }
   };
@@ -66,12 +72,12 @@ function App() {
           <section
             id="results"
             ref={resultsRef}
-            aria-label="Your routine"
+            aria-label={t.routine.eyebrow}
             className="mx-auto max-w-6xl scroll-mt-4 px-4 py-12 sm:px-6 print:max-w-none print:p-0"
           >
             {status === "loading" && <RoutineSkeleton days={request.daysPerWeek} />}
             {status === "error" && (
-              <ErrorAlert message={error} onRetry={() => generate(request)} />
+              <ErrorAlert message={t.errors.messages[error]} onRetry={() => generate(request)} />
             )}
             {status === "success" && routine && (
               <RoutineCard routine={routine} request={request} onEdit={editAnswers} />

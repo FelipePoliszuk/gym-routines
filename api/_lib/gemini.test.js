@@ -15,6 +15,7 @@ const input = {
   gender: "male",
   daysPerWeek: 3,
   observations: "",
+  language: "en",
 };
 
 const routine = {
@@ -41,7 +42,7 @@ describe("generateRoutine", () => {
       contents: expect.stringContaining("exactly 3 training days"),
       config: {
         responseMimeType: "application/json",
-        responseSchema: routineSchema(3),
+        responseSchema: routineSchema(3, "en"),
       },
     });
   });
@@ -68,10 +69,16 @@ describe("generateRoutine", () => {
 
 describe("routineSchema", () => {
   it("asks for exactly the requested number of days", () => {
-    const schema = routineSchema(5);
+    const schema = routineSchema(5, "en");
 
     expect(schema.properties.days).toMatchObject({ minItems: "5", maxItems: "5" });
     expect(schema.required).toEqual(["title", "description", "days"]);
+  });
+
+  it("gives the examples in the language of the routine", () => {
+    expect(JSON.stringify(routineSchema(3, "en"))).toContain("Day 1 - Chest");
+    expect(JSON.stringify(routineSchema(3, "es"))).toContain("Día 1 - Pecho");
+    expect(JSON.stringify(routineSchema(3, "es"))).not.toContain("Day 1");
   });
 });
 

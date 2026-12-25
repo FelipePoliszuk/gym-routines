@@ -1,4 +1,5 @@
 import { SpinnerIcon } from "./icons";
+import { useLanguage } from "../hooks/useLanguage";
 
 interface RoutineSkeletonProps {
   /** Number of day cards to draw, the same as the requested days. */
@@ -9,11 +10,13 @@ const CHIP_WIDTHS = ["w-20", "w-16", "w-24", "w-28"];
 
 /** Placeholder with the shape of the routine, shown while it is generated. */
 export default function RoutineSkeleton({ days }: RoutineSkeletonProps) {
+  const { t } = useLanguage();
+
   return (
     <div className="rounded-2xl bg-surface p-6 shadow-sm ring-1 ring-line sm:p-8">
       <p role="status" className="flex items-center gap-3 text-sm font-medium text-ink">
         <SpinnerIcon strokeWidth={2.5} className="size-5 shrink-0 animate-spin text-brand" />
-        Generating your routine. This usually takes a few seconds.
+        {t.routine.generating}
       </p>
 
       <div aria-hidden="true" className="mt-8 animate-pulse motion-reduce:animate-none">

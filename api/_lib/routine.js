@@ -11,6 +11,7 @@
  * @property {"male" | "female" | "other"} gender
  * @property {number} daysPerWeek
  * @property {string} observations
+ * @property {"en" | "es"} language
  *
  * @typedef {{ name: string, sets: string, reps: string }} Exercise
  * @typedef {{ day: string, exercises: Exercise[] }} RoutineDay
@@ -27,6 +28,10 @@ export const LIMITS = Object.freeze({
 export const EXPERIENCE_LEVELS = ["beginner", "intermediate", "advanced"];
 export const GOALS = ["strength", "hypertrophy", "endurance"];
 export const GENDERS = ["male", "female", "other"];
+
+// The languages a routine can be written in, as the prompt names them.
+const LANGUAGE_NAMES = { en: "English", es: "Spanish, as spoken in Argentina" };
+export const LANGUAGES = Object.keys(LANGUAGE_NAMES);
 
 const isObject = (value) =>
   typeof value === "object" && value !== null && !Array.isArray(value);
@@ -50,6 +55,7 @@ export function validateRoutineInput(body) {
 
   const { age, weight, experience, goal, gender, daysPerWeek } = body;
   const observations = body.observations ?? "";
+  const language = body.language ?? "en";
 
   if (!isNumberInRange(age, LIMITS.age)) {
     return {
@@ -81,6 +87,9 @@ export function validateRoutineInput(body) {
   if (!GENDERS.includes(gender)) {
     return { ok: false, error: "Invalid gender." };
   }
+  if (!LANGUAGES.includes(language)) {
+    return { ok: false, error: "Invalid language." };
+  }
   if (typeof observations !== "string") {
     return { ok: false, error: "Observations must be text." };
   }
@@ -101,6 +110,7 @@ export function validateRoutineInput(body) {
       gender,
       daysPerWeek,
       observations: observations.trim(),
+      language,
     },
   };
 }
@@ -112,8 +122,16 @@ export function validateRoutineInput(body) {
  * @returns {string}
  */
 export function buildPrompt(input) {
-  const { age, weight, experience, goal, gender, daysPerWeek, observations } =
-    input;
+  const {
+    age,
+    weight,
+    experience,
+    goal,
+    gender,
+    daysPerWeek,
+    observations,
+    language,
+  } = input;
 
   const lines = [
     "Create a detailed gym routine for a person with these characteristics:",
@@ -125,6 +143,7 @@ export function buildPrompt(input) {
     `- Available days per week: ${daysPerWeek}`,
     "",
     `The routine must have exactly ${daysPerWeek} training days.`,
+    `Write every text of the routine in ${LANGUAGE_NAMES[language]}, including the title, the days and the exercise names.`,
   ];
 
   if (observations) {

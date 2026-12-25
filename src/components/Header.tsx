@@ -1,10 +1,12 @@
 import { DumbbellIcon, MoonIcon, SunIcon } from "./icons";
+import { useLanguage } from "../hooks/useLanguage";
 import { useTheme } from "../hooks/useTheme";
 
 const itemClass =
-  "flex h-10 items-center rounded-md px-3 text-sm font-medium text-neutral-300 transition hover:text-brand focus-visible:outline-2 focus-visible:outline-white";
+  "flex h-10 items-center rounded-md px-2.5 text-sm font-medium text-neutral-300 transition hover:text-brand focus-visible:outline-2 focus-visible:outline-white";
 
 export default function Header() {
+  const { language, setLanguage, t } = useLanguage();
   const { theme, toggleTheme } = useTheme();
 
   return (
@@ -19,21 +21,43 @@ export default function Header() {
         </a>
 
         <div className="-mr-2.5 flex items-center">
-          <nav aria-label="Main">
+          <nav aria-label={t.header.navigation}>
             <a
               href="https://felipepoliszuk.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
               className={itemClass}
             >
-              Contact
+              {t.header.contact}
             </a>
           </nav>
+          {/* Named in the other language, for whoever needs to switch to it. */}
+          {language === "en" ? (
+            <button
+              type="button"
+              lang="es"
+              onClick={() => setLanguage("es")}
+              aria-label="ES, cambiar a español"
+              className={`${itemClass} cursor-pointer`}
+            >
+              ES
+            </button>
+          ) : (
+            <button
+              type="button"
+              lang="en"
+              onClick={() => setLanguage("en")}
+              aria-label="EN, switch to English"
+              className={`${itemClass} cursor-pointer`}
+            >
+              EN
+            </button>
+          )}
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-            className={`${itemClass} cursor-pointer px-2.5`}
+            aria-label={theme === "dark" ? t.header.lightTheme : t.header.darkTheme}
+            className={`${itemClass} cursor-pointer`}
           >
             {theme === "dark" ? <SunIcon className="size-5" /> : <MoonIcon className="size-5" />}
           </button>
