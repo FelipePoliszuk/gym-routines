@@ -50,7 +50,7 @@ export function splitDayLabel(
 export function summarizeRequest(request: RoutineRequest, t: Messages): string[] {
   return [
     t.years(request.age),
-    `${request.weight} kg`,
+    t.kilos(request.weight),
     t.genders[request.gender],
     t.experiences[request.experience],
     t.goals[request.goal],

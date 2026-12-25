@@ -123,7 +123,7 @@ export default function RoutineActions({ entry, isSaved, onSave, onEdit }: Routi
         {entry.request ? t.routine.another : t.routine.createYours}
       </button>
       {/* No width of its own, so a long notice does not squeeze the title. */}
-      <p role="status" className="w-0 min-w-full text-sm text-ink-soft lg:text-right">
+      <p role="status" className="w-0 min-w-full text-sm text-pretty text-ink-soft lg:text-right">
         {notice?.text}
       </p>
     </div>

@@ -75,7 +75,7 @@ export default function SavedRoutines({
         </p>
       )}
 
-      <ul className="mt-5 grid gap-3 md:grid-cols-2">
+      <ul className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2">
         {routines.map((entry) => (
           <li
             key={entry.createdAt}

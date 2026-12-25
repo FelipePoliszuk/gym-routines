@@ -70,6 +70,7 @@ const en = {
     endurance: "Last longer, with higher reps and short rests.",
   } as Record<Goal, string>,
   years: (count: number) => plural(count, "year", "years"),
+  kilos: (weight: number) => `${weight} kg`,
   daysAWeek: (count: number) => `${plural(count, "day", "days")} a week`,
   routine: {
     section: "Routine",
@@ -84,7 +85,7 @@ const en = {
     share: "Share",
     linkCopied: "Link copied.",
     linkContents: "It includes the title, the description and the exercises, not your answers.",
-    linkNotesWarning: "Read the description before sending it, because it may mention your notes.",
+    linkNotesWarning: "Check the description first: it may mention your notes.",
     linkFailed: "Could not copy the link. Copy the routine instead.",
     save: "Save",
     saved: "Saved in My routines.",
@@ -172,6 +173,7 @@ const es: Messages = {
     endurance: "Aguantar más, con muchas repeticiones y descansos cortos.",
   },
   years: (count) => plural(count, "año", "años"),
+  kilos: (weight) => `${String(weight).replace(".", ",")} kg`,
   daysAWeek: (count) => `${plural(count, "día", "días")} por semana`,
   routine: {
     section: "Rutina",
@@ -186,7 +188,7 @@ const es: Messages = {
     share: "Compartir",
     linkCopied: "Link copiado.",
     linkContents: "Incluye el título, la descripción y los ejercicios, no tus respuestas.",
-    linkNotesWarning: "Leé la descripción antes de mandarlo, porque puede mencionar tus notas.",
+    linkNotesWarning: "Revisá antes la descripción: puede mencionar tus notas.",
     linkFailed: "No se pudo copiar el link. Copiá la rutina en su lugar.",
     save: "Guardar",
     saved: "Guardada en Mis rutinas.",

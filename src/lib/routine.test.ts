@@ -137,9 +137,9 @@ describe("summarizeRequest", () => {
       "Strength",
       "3 days a week",
     ]);
-    expect(summarizeRequest(request, MESSAGES.es)).toEqual([
+    expect(summarizeRequest({ ...request, weight: 72.5 }, MESSAGES.es)).toEqual([
       "30 años",
-      "75 kg",
+      "72,5 kg",
       "Masculino",
       "Principiante",
       "Fuerza",

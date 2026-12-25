@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { defineConfig, loadEnv, type Plugin } from "vite";
+import { loadEnv, type Plugin } from "vite";
+import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 
 type VercelHandler = (req: IncomingMessage, res: ServerResponse) => unknown;
@@ -80,4 +81,6 @@ function vercelApiDev(): Plugin {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), vercelApiDev()],
+  // Playwright runs the tests in e2e/.
+  test: { include: ["{src,api}/**/*.test.{ts,js}"] },
 });
