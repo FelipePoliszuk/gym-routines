@@ -32,7 +32,7 @@ const COPY_MESSAGES: Record<CopyState, string> = {
 };
 
 const actionClass =
-  "inline-flex h-10 grow items-center justify-center gap-2 rounded-lg bg-white px-3.5 text-sm font-semibold text-neutral-800 shadow-xs ring-1 ring-neutral-300 transition ring-inset hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 sm:grow-0";
+  "inline-flex h-10 grow items-center justify-center gap-2 rounded-lg bg-surface px-3.5 text-sm font-semibold text-ink shadow-xs ring-1 ring-line-strong transition ring-inset hover:bg-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-outline sm:grow-0";
 
 export default function RoutineCard({ routine, request, onEdit }: RoutineCardProps) {
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -61,37 +61,37 @@ export default function RoutineCard({ routine, request, onEdit }: RoutineCardPro
   return (
     <article
       aria-labelledby="routine-title"
-      className="grid gap-x-6 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-neutral-200 sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto] print:p-0 print:shadow-none print:ring-0"
+      className="grid gap-x-6 rounded-2xl bg-surface p-6 shadow-sm ring-1 ring-line sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto] print:p-0 print:shadow-none print:ring-0"
     >
       <div>
-        <p className="text-sm font-semibold text-neutral-500">Your routine</p>
+        <p className="text-sm font-semibold text-muted">Your routine</p>
         <h2
           ref={headingRef}
           id="routine-title"
           tabIndex={-1}
-          className="mt-1 text-2xl font-bold tracking-tight text-balance text-neutral-900 focus:outline-none sm:text-3xl"
+          className="mt-1 text-2xl font-bold tracking-tight text-balance text-ink focus:outline-none sm:text-3xl"
         >
           {routine.title}
         </h2>
       </div>
 
       {/* Below the days on small screens, next to the title on large ones. */}
-      <div className="order-last mt-8 flex flex-wrap gap-2 border-t border-neutral-200 pt-6 lg:order-none lg:mt-0 lg:justify-end lg:self-start lg:border-0 lg:pt-0 print:hidden">
+      <div className="order-last mt-8 flex flex-wrap gap-2 border-t border-line pt-6 lg:order-none lg:mt-0 lg:justify-end lg:self-start lg:border-0 lg:pt-0 print:hidden">
         {/* Wide enough for "Copied", so the title does not reflow on click. */}
         <button type="button" onClick={copy} className={`${actionClass} min-w-26`}>
           {copyState === "copied" ? (
-            <CheckIcon className="size-4 text-green-600" />
+            <CheckIcon className="size-4 text-green-600 dark:text-green-400" />
           ) : (
-            <CopyIcon className="size-4 text-neutral-500" />
+            <CopyIcon className="size-4 text-muted" />
           )}
           {COPY_LABELS[copyState]}
         </button>
         <button type="button" onClick={() => window.print()} className={actionClass}>
-          <PrinterIcon className="size-4 text-neutral-500" />
+          <PrinterIcon className="size-4 text-muted" />
           Print or save PDF
         </button>
         <button type="button" onClick={onEdit} className={actionClass}>
-          <RefreshIcon className="size-4 text-neutral-500" />
+          <RefreshIcon className="size-4 text-muted" />
           Generate another
         </button>
         <span role="status" className="sr-only">
@@ -104,47 +104,47 @@ export default function RoutineCard({ routine, request, onEdit }: RoutineCardPro
           {summarizeRequest(request).map((item, index) => (
             <li
               key={index}
-              className="rounded-full bg-neutral-100 px-3 py-1 text-sm text-neutral-700 print:border print:border-neutral-300"
+              className="rounded-full bg-subtle px-3 py-1 text-sm text-ink-soft print:border print:border-neutral-300"
             >
               {item}
             </li>
           ))}
         </ul>
         {request.observations && (
-          <p className="mt-3 max-w-3xl text-sm text-neutral-600">
-            <span className="font-medium text-neutral-800">Your notes:</span>{" "}
+          <p className="mt-3 max-w-3xl text-sm text-ink-soft">
+            <span className="font-medium text-ink">Your notes:</span>{" "}
             {request.observations}
           </p>
         )}
-        <p className="mt-5 max-w-3xl text-pretty text-neutral-600">{routine.description}</p>
+        <p className="mt-5 max-w-3xl text-pretty text-ink-soft">{routine.description}</p>
       </div>
 
       <ol className="mt-8 grid gap-4 md:grid-cols-2 lg:col-span-full lg:grid-cols-3 print:grid-cols-2">
         {routine.days.map((day, dayIndex) => {
           const { label, focus } = splitDayLabel(day.day, dayIndex);
           return (
-            <li key={dayIndex} className="rounded-xl border border-neutral-200 p-5 break-inside-avoid">
+            <li key={dayIndex} className="rounded-xl border border-line p-5 break-inside-avoid">
               <h3>
                 <span className="inline-block rounded-md bg-brand px-2 py-0.5 text-xs font-semibold tracking-wide text-neutral-950 uppercase">
                   {label}
                 </span>{" "}
                 {focus && (
-                  <span className="mt-2 block font-semibold text-neutral-900">{focus}</span>
+                  <span className="mt-2 block font-semibold text-ink">{focus}</span>
                 )}
               </h3>
-              <ol className="mt-3 divide-y divide-neutral-100">
+              <ol className="mt-3 divide-y divide-line/60">
                 {day.exercises.map((exercise, index) => (
                   <li key={index} className="flex items-start gap-3 py-2.5">
                     <span
                       aria-hidden="true"
-                      className="flex size-6 shrink-0 items-center justify-center rounded-full bg-neutral-100 text-xs font-semibold text-neutral-600 tabular-nums"
+                      className="flex size-6 shrink-0 items-center justify-center rounded-full bg-subtle text-xs font-semibold text-ink-soft tabular-nums"
                     >
                       {index + 1}
                     </span>
-                    <span className="min-w-0 flex-1 pt-0.5 text-sm text-neutral-800">
+                    <span className="min-w-0 flex-1 pt-0.5 text-sm text-ink">
                       {exercise.name}
                     </span>
-                    <span className="mt-0.5 shrink-0 rounded-md bg-brand/25 px-2 py-0.5 text-xs font-semibold whitespace-nowrap text-neutral-900 tabular-nums">
+                    <span className="mt-0.5 shrink-0 rounded-md bg-badge px-2 py-0.5 text-xs font-semibold whitespace-nowrap text-badge-ink tabular-nums">
                       <span aria-hidden="true">
                         {exercise.sets} × {exercise.reps}
                       </span>

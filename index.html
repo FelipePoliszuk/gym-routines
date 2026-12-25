@@ -10,6 +10,22 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
+    <script>
+      // Choose the theme before the first paint, so the page does not flash.
+      (() => {
+        let theme = null;
+        try {
+          theme = localStorage.getItem("theme");
+        } catch {
+          // Storage is blocked: use the system's theme.
+        }
+        if (theme !== "light" && theme !== "dark") {
+          theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+
     <!-- Preview when the link is shared -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Gym Routines" />

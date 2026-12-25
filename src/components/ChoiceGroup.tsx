@@ -26,7 +26,7 @@ export default function ChoiceGroup<T extends string | number>({
 
   return (
     <fieldset aria-describedby={hint ? hintId : undefined}>
-      <legend className="text-sm font-medium text-neutral-800">{legend}</legend>
+      <legend className="text-sm font-medium text-ink">{legend}</legend>
       <div className={`mt-2 grid gap-2 ${columnsClassName}`}>
         {options.map((option) => (
           <label key={option.value} className="block">
@@ -38,14 +38,14 @@ export default function ChoiceGroup<T extends string | number>({
               onChange={() => onChange(option.value)}
               className="peer sr-only"
             />
-            <span className="flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-neutral-300 bg-white px-1.5 py-2 text-center text-sm leading-tight font-medium text-neutral-700 transition select-none hover:border-neutral-400 hover:bg-neutral-50 peer-checked:border-neutral-950 peer-checked:bg-brand peer-checked:text-neutral-950 peer-checked:hover:border-neutral-950 peer-checked:hover:bg-brand-hover peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-neutral-900 peer-disabled:cursor-not-allowed peer-disabled:opacity-60">
+            <span className="flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-line-strong bg-field px-1.5 py-2 text-center text-sm leading-tight font-medium text-ink-soft transition select-none hover:border-neutral-400 hover:bg-subtle peer-checked:border-outline peer-checked:bg-brand peer-checked:text-neutral-950 peer-checked:hover:border-outline peer-checked:hover:bg-brand-hover peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-outline peer-disabled:cursor-not-allowed peer-disabled:opacity-60">
               {option.label}
             </span>
           </label>
         ))}
       </div>
       {hint && (
-        <p id={hintId} className="mt-2 text-sm text-neutral-500">
+        <p id={hintId} className="mt-2 text-sm text-muted">
           {hint}
         </p>
       )}

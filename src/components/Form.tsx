@@ -42,7 +42,7 @@ const GOAL_HINTS: Record<Goal, string> = {
 };
 
 const fieldClass =
-  "block w-full rounded-lg border border-neutral-300 bg-white text-neutral-900 shadow-xs transition placeholder:text-neutral-400 hover:border-neutral-400 focus:border-neutral-900 focus:ring-3 focus:ring-brand/50 focus:outline-none disabled:cursor-not-allowed disabled:bg-neutral-100 disabled:text-neutral-500";
+  "block w-full rounded-lg border border-line-strong bg-field text-ink shadow-xs transition placeholder:text-muted hover:border-neutral-400 focus:border-outline focus:ring-3 focus:ring-brand/50 focus:outline-none disabled:cursor-not-allowed disabled:bg-subtle disabled:text-muted";
 
 const isInRange = (value: number, { min, max }: { min: number; max: number }) =>
   Number.isFinite(value) && value >= min && value <= max;
@@ -61,7 +61,7 @@ interface NumberFieldProps {
 function NumberField({ id, label, unit, value, onChange, limits, step, placeholder }: NumberFieldProps) {
   return (
     <div>
-      <label htmlFor={id} className="text-sm font-medium text-neutral-800">
+      <label htmlFor={id} className="text-sm font-medium text-ink">
         {label}
       </label>
       <div className="relative mt-2">
@@ -78,7 +78,7 @@ function NumberField({ id, label, unit, value, onChange, limits, step, placehold
           required
           className={`${fieldClass} h-11 pr-14 pl-3 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none`}
         />
-        <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm text-neutral-500">
+        <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm text-muted">
           {unit}
         </span>
       </div>
@@ -120,12 +120,12 @@ export default function Form({ onSubmit, isSubmitting = false, ref }: FormProps)
       ref={ref}
       onSubmit={handleSubmit}
       aria-labelledby="form-title"
-      className="scroll-mt-4 rounded-2xl bg-white p-5 shadow-2xl ring-1 ring-black/5 sm:p-8"
+      className="scroll-mt-4 rounded-2xl bg-surface p-5 shadow-2xl ring-1 ring-line sm:p-8"
     >
-      <h2 id="form-title" className="text-xl font-semibold text-neutral-900">
+      <h2 id="form-title" className="text-xl font-semibold text-ink">
         Create your routine
       </h2>
-      <p className="mt-1 text-sm text-neutral-500">It takes less than a minute.</p>
+      <p className="mt-1 text-sm text-muted">It takes less than a minute.</p>
 
       <fieldset disabled={isSubmitting} className="mt-6 space-y-5">
         <div className="grid grid-cols-2 gap-4">
@@ -188,10 +188,10 @@ export default function Form({ onSubmit, isSubmitting = false, ref }: FormProps)
 
         <div>
           <div className="flex items-baseline justify-between gap-4">
-            <label htmlFor="observations" className="text-sm font-medium text-neutral-800">
-              Injuries or notes <span className="font-normal text-neutral-500">(optional)</span>
+            <label htmlFor="observations" className="text-sm font-medium text-ink">
+              Injuries or notes <span className="font-normal text-muted">(optional)</span>
             </label>
-            <span id="observations-count" className="text-xs text-neutral-500 tabular-nums">
+            <span id="observations-count" className="text-xs text-muted tabular-nums">
               {observations.length}/{LIMITS.observationsMaxLength}
             </span>
           </div>
@@ -211,7 +211,7 @@ export default function Form({ onSubmit, isSubmitting = false, ref }: FormProps)
       <button
         type="submit"
         disabled={isSubmitting}
-        className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand font-semibold text-neutral-950 shadow-sm transition hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 disabled:cursor-not-allowed disabled:bg-brand/60"
+        className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand font-semibold text-neutral-950 shadow-sm transition hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-outline disabled:cursor-not-allowed disabled:bg-brand/60"
       >
         {isSubmitting ? (
           <>
