@@ -1,4 +1,4 @@
-import { MESSAGES, type Language, type Messages } from "./messages";
+import { MESSAGES, isLanguage, type Language, type Messages } from "./messages";
 
 export type Experience = "beginner" | "intermediate" | "advanced";
 export type Goal = "strength" | "hypertrophy" | "endurance";
@@ -84,7 +84,7 @@ export function routineToText(routine: Routine): string {
   return [routine.title, routine.description, ...days].join("\n\n");
 }
 
-const isRecord = (value: unknown): value is Record<string, unknown> =>
+export const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
 const isExercise = (value: unknown): value is Exercise =>
@@ -106,6 +106,20 @@ export const isRoutine = (value: unknown): value is Routine =>
   Array.isArray(value.days) &&
   value.days.length > 0 &&
   value.days.every(isRoutineDay);
+
+const isKeyOf = (record: object, key: unknown): boolean =>
+  typeof key === "string" && Object.hasOwn(record, key);
+
+export const isRoutineRequest = (value: unknown): value is RoutineRequest =>
+  isRecord(value) &&
+  typeof value.age === "number" &&
+  typeof value.weight === "number" &&
+  typeof value.daysPerWeek === "number" &&
+  typeof value.observations === "string" &&
+  isLanguage(value.language) &&
+  isKeyOf(MESSAGES.en.experiences, value.experience) &&
+  isKeyOf(MESSAGES.en.goals, value.goal) &&
+  isKeyOf(MESSAGES.en.genders, value.gender);
 
 export type RoutineErrorCode = "network" | "rateLimit" | "busy" | "format" | "unknown";
 
